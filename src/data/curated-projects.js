@@ -17,7 +17,7 @@ export const flagshipProject = {
     'Asset creation and integration',
     'Backend-related game mechanics and systems',
   ],
-  tech: ['C#', 'Unity', 'ASP.NET Core', 'TypeScript', 'Blockchain', 'Multiplayer Netcode'],
+  tech: ['C#', 'Unity', 'ASP.NET Core', 'Blockchain'],
   links: {
     site: 'https://www.projectechoes.studio',
     repo: 'https://github.com/coderold/ProjectEchoes',
