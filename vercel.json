@@ -1,0 +1,6 @@
+{
+  "buildCommand": "node scripts/fetch-github.js && npx vite build",
+  "outputDirectory": "dist",
+  "installCommand": "npm install",
+  "framework": null
+}
