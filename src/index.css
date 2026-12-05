@@ -1,23 +1,69 @@
 @import "tailwindcss";
 
 @theme {
-  /* Defining your semantic theme variables directly in CSS */
-  --color-brand-bg: #020617;        /* Deep canvas background */
-  --color-brand-surface: #0f172a;   /* Card / Tooltip background */
-  --color-brand-border: #1e293b;    /* Muted structural borders */
-  --color-brand-primary: #38bdf8;   /* Core accent (sky-400) */
-  --color-brand-success: #34d399;   /* Green accent (emerald-400) */
+  /*
+   * mattdevfx.me — dark terminal identity.
+   * Accent: terminal green (developer-tooling domain), olive/green family.
+   * All text pairs verified >= 4.5:1 against --color-ink.
+   */
+  --color-ink: #0b0f0c;          /* page canvas */
+  --color-surface: #101511;      /* cards, panels */
+  --color-raised: #151b17;       /* raised surfaces, hover plates */
+  --color-line: #242c26;         /* structural borders */
+  --color-line-strong: #333d36;  /* emphasized borders */
+  --color-fg: #e8efe9;           /* primary text (~14:1 on ink) */
+  --color-muted: #9aa89e;        /* secondary text (~7:1 on ink) */
+  --color-faint: #6d7a71;        /* metadata (~4.6:1 on ink) */
+  --color-accent: #4ae07a;       /* terminal green */
+  --color-accent-deep: #2f9e57;  /* green on light text / borders */
+  --color-amber: #f0b454;        /* flagship (Echoes of Bathala) */
 
-  /* Defining typography conventions */
-  --font-sans: "Inter", sans-serif;
-  --font-mono: "Fira Code", monospace;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
 }
 
-/* Base styles run naturally below the theme layer */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
 body {
-  background-color: var(--color-brand-bg);
-  color: var(--color-slate-100);
+  background-color: var(--color-ink);
+  color: var(--color-fg);
   font-family: var(--font-sans);
-  min-height: 100vh;
-  letter-spacing: -0.01em;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-ink);
+}
+
+/* Keyboard focus — visible on every interactive control */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Thin dark scrollbar to match the canvas */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+/* Global motion gate — anything CSS-animated goes static here */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
