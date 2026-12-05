@@ -4,20 +4,20 @@ import { About } from './components/About.jsx'
 import { Skills } from './components/Skills.jsx'
 import { Projects } from './components/Projects.jsx'
 import { Activity } from './components/Activity.jsx'
+import { Contact } from './components/Contact.jsx'
 import { Footer } from './components/Footer.jsx'
-
-// Contact section arrives in Task 7; everything else is live content.
 
 export default function App() {
   return (
     <>
       <Nav />
-      <main className="pt-16">
+      <main id="main-content" className="pt-16">
         <Hero />
         <About />
         <Skills />
         <Projects />
         <Activity />
+        <Contact />
       </main>
       <Footer />
     </>

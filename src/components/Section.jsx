@@ -17,7 +17,7 @@ export function Section({ id, kicker, title, lead, width = 'wide', pad = 'lg', c
   const padClass = pad === 'md' ? 'py-12' : 'py-16'
 
   return (
-    <section id={id} className={`${padClass} md:${padClass}`}>
+    <section id={id} className={padClass}>
       <div className={`mx-auto px-5 sm:px-8 ${widthClass}`}>
         <Reveal>
           <p className="font-mono text-xs tracking-[0.2em] text-accent mb-2">

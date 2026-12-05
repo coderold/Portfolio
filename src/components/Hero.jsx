@@ -131,6 +131,7 @@ export function Hero() {
           initial={reduce ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="min-w-0"
         >
           <img
             src={profile.avatarUrl}
@@ -139,8 +140,6 @@ export function Hero() {
             height={72}
             loading="eager"
             className="rounded-lg border border-line-strong"
-            width={72}
-            height={72}
           />
           <p className="mt-6 font-mono text-xs tracking-[0.2em] text-accent">
             HI, I'M MATTHEW
@@ -165,7 +164,9 @@ export function Hero() {
             </a>
           </div>
         </motion.div>
-        <TerminalWindow />
+        <div className="min-w-0">
+          <TerminalWindow />
+        </div>
       </div>
 
       <a
