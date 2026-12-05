@@ -1,182 +1,174 @@
-import { useEffect, useRef, useState } from 'react'
-import { gsap } from 'gsap'
-import { motion, useReducedMotion } from 'framer-motion'
-import { ChevronDown } from 'lucide-react'
 import { profile } from '../data/profile.js'
 
-const TERMINAL_LINES = [
-  { text: '// mattdevfx.cs — the short version', type: 'comment' },
-  { text: 'var matthew = new Developer', type: 'code' },
-  { text: '{', type: 'code' },
-  { text: '    Focus    = "ASP.NET Core + fullstack",', type: 'code' },
-  { text: '    Language = "C# since day one",', type: 'code' },
-  { text: '    Ships    = new [] { "backends", "games", "apps" },', type: 'code' },
-  { text: '    Building = "Echoes of Bathala",', type: 'code' },
-  { text: '};', type: 'code' },
-]
-
-function classFor(type) {
-  return type === 'comment' ? 'text-faint' : 'text-accent'
-}
-
-function TerminalWindow() {
-  const rootRef = useRef(null)
-  const cursorRef = useRef(null)
-  const reduce = useReducedMotion()
-  const [done, setDone] = useState(false)
-  const finished = reduce || done
-
-  useEffect(() => {
-    const root = rootRef.current
-    if (!root) return
-    const lineEls = root.querySelectorAll('[data-line]')
-    const spans = root.querySelectorAll('[data-chars]')
-
-    if (reduce) {
-      spans.forEach((s) => (s.style.visibility = 'visible'))
-      return
-    }
-
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ onComplete: () => setDone(true) })
-      spans.forEach((span) => (span.style.visibility = 'hidden'))
-      lineEls.forEach((line, i) => {
-        const span = line.querySelector('[data-chars]')
-        const chars = span.textContent
-        tl.set(span, { visibility: 'visible' }, i * 0.35)
-        const counter = { n: 0 }
-        tl.to(
-          counter,
-          {
-            n: chars.length,
-            duration: Math.max(0.18, chars.length * 0.014),
-            ease: 'none',
-            onUpdate: () => {
-              span.textContent = chars.slice(0, Math.round(counter.n))
-            },
-          },
-          i * 0.35,
-        )
-      })
-      // blinking cursor, runs until done
-      gsap.to(cursorRef.current, {
-        opacity: 0,
-        repeat: -1,
-        yoyo: true,
-        duration: 0.5,
-        ease: 'steps(1)',
-      })
-    }, root)
-    return () => ctx.revert()
-  }, [reduce])
-
-  return (
-    <div
-      ref={rootRef}
-      className="rounded-lg border border-line bg-surface shadow-2xl shadow-black/40"
-      aria-label="Code terminal animation"
-    >
-      <div className="flex items-center gap-2 border-b border-line px-3.5 py-2 sm:px-4 sm:py-2.5">
-        <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-        <span className="ml-2 font-mono text-xs text-faint">mattdevfx — bash</span>
-      </div>
-      <pre className="overflow-x-auto px-3.5 py-3.5 font-mono text-[11.5px] leading-5 sm:px-4 sm:py-4 sm:text-[13px] sm:leading-6 lg:text-[12.5px] xl:text-sm">
-        {TERMINAL_LINES.map((line, i) => (
-          <div key={i} data-line className={classFor(line.type)}>
-            <span data-chars>{line.text}</span>
-            {i === TERMINAL_LINES.length - 1 && !finished && (
-              <span ref={cursorRef} className="ml-0.5 inline-block h-4 w-2 translate-y-0.5 bg-accent" />
-            )}
-          </div>
-        ))}
-        <div className="text-fg">
-          <span className="text-accent">➜</span> <span className="text-faint">~/</span> {finished && (
-            <span ref={cursorRef} className="ml-0.5 inline-block h-4 w-2 translate-y-0.5 bg-accent" />
-          )}
-        </div>
-      </pre>
-    </div>
-  )
-}
-
 export function Hero() {
-  const glowRef = useRef(null)
-  const reduce = useReducedMotion()
-
-  // parallax glow — pointer-driven, single layer, transform only
-  useEffect(() => {
-    if (reduce) return
-    const glow = glowRef.current
-    if (!glow) return
-    const onMove = (e) => {
-      const x = e.clientX / window.innerWidth - 0.5
-      const y = e.clientY / window.innerHeight - 0.5
-      gsap.to(glow, { x: x * 60, y: y * 40, duration: 0.6, ease: 'power2.out' })
-    }
-    window.addEventListener('pointermove', onMove)
-    return () => window.removeEventListener('pointermove', onMove)
-  }, [reduce])
-
   return (
-    <div id="top" className="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-24">
-      <div
-        ref={glowRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 h-[240px] w-[300px] -translate-x-1/2 rounded-full bg-accent/[0.07] blur-3xl sm:h-[420px] sm:w-[720px]"
-      />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-5 sm:gap-10 sm:px-8 lg:grid-cols-[1fr_1.05fr] xl:grid-cols-[1.08fr_1fr]">
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.2, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="min-w-0"
+    <div id="top" className="relative bg-[#EDEAE3]" style={{ paddingTop: '56px' }}>
+      {/* Desktop: full viewport height layout */}
+      <div className="hidden lg:flex lg:flex-col" style={{ height: 'calc(100dvh - 56px)', minHeight: 'calc(100vh - 56px)' }}>
+        <div className="relative w-full flex-1 min-h-0">
+          {/* Photo: right 55%, full height */}
+          <div className="absolute top-0 right-0 h-full" style={{ width: '55%' }}>
+            <img
+              src={profile.avatarUrl}
+              alt="Matthew Molina"
+              className="w-full h-full object-cover"
+              style={{ objectPosition: '50% 18%', filter: 'grayscale(1) contrast(1.25) brightness(1.05)' }}
+            />
+          </div>
+
+          {/* Name: absolute bottom-left */}
+          <div
+            className="absolute bottom-0 left-0 z-10 select-none"
+            style={{
+              paddingLeft: '32px',
+              fontFamily: 'var(--font-display)',
+              fontWeight: 700,
+              fontSize: 'clamp(64px, 10.5vw, 160px)',
+              letterSpacing: '-0.04em',
+              color: '#C2410C',
+              textTransform: 'uppercase',
+              lineHeight: '0.82',
+            }}
+          >
+            <div>MATTHEW</div>
+            <div>MOLINA</div>
+          </div>
+        </div>
+
+        <div
+          className="flex items-center justify-between gap-4 shrink-0"
+          style={{ padding: '14px 32px' }}
+        >
+          <div className="flex items-center gap-5">
+            <a
+              href={profile.links.github}
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-4 transition-colors duration-150 hover:text-[#C2410C]"
+              style={{ fontFamily: 'var(--font-sans)', fontWeight: 400, fontSize: '13px', color: '#141413' }}
+            >
+              GitHub
+            </a>
+            <a
+              href={profile.links.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-4 transition-colors duration-150 hover:text-[#C2410C]"
+              style={{ fontFamily: 'var(--font-sans)', fontWeight: 400, fontSize: '13px', color: '#141413' }}
+            >
+              LinkedIn
+            </a>
+          </div>
+
+          <div className="text-right">
+            <p style={{ fontFamily: 'var(--font-sans)', fontWeight: 600, fontSize: '13px', color: '#C2410C' }}>
+              // Fullstack .NET Developer
+            </p>
+            <p style={{ fontFamily: 'var(--font-sans)', fontWeight: 400, fontSize: '12px', color: '#8A877D', marginTop: '1px' }}>
+              Building systems. Shipping features. Solving problems.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile: compositional layout with photo as background element */}
+      <div className="lg:hidden relative overflow-hidden">
+        {/* Background photo with fade and low opacity */}
+        <div 
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            opacity: 0.12,
+            background: `linear-gradient(to bottom, rgba(237, 234, 227, 0) 0%, rgba(237, 234, 227, 0.4) 40%, rgba(237, 234, 227, 1) 100%)`
+          }}
         >
           <img
             src={profile.avatarUrl}
-            alt={`${profile.name}'s GitHub avatar`}
-            width={72}
-            height={72}
-            loading="eager"
-            className="h-16 w-16 rounded-lg border border-line-strong sm:h-[72px] sm:w-[72px]"
+            alt=""
+            className="w-full h-full object-cover"
+            style={{ 
+              objectPosition: '50% 20%', 
+              filter: 'grayscale(1) contrast(1.1)',
+              transform: 'scale(1.1)'
+            }}
           />
-          <p className="mt-5 font-mono text-xs tracking-[0.2em] text-accent sm:mt-6">
-            HI, I'M MATTHEW
-          </p>
-          <h1 className="mt-2 font-mono text-3xl font-bold tracking-tight text-fg sm:text-4xl lg:text-5xl">
-            Fullstack <span className="text-accent">.NET</span> Developer
-            <br className="hidden sm:block" />
-            <span className="text-faint"> in the making</span>
+        </div>
+
+        {/* Content foreground */}
+        <div className="relative z-10 px-5 py-8">
+          {/* Name typography - the main focus */}
+          <h1
+            className="select-none"
+            style={{
+              fontFamily: 'var(--font-display)',
+              fontWeight: 700,
+              fontSize: 'clamp(52px, 15vw, 80px)',
+              letterSpacing: '-0.04em',
+              color: '#C2410C',
+              textTransform: 'uppercase',
+              lineHeight: '0.82',
+              textShadow: '0 2px 20px rgba(237, 234, 227, 0.8)'
+            }}
+          >
+            <div>MATTHEW</div>
+            <div>MOLINA</div>
           </h1>
-          <p className="mt-4 max-w-xl text-muted sm:mt-5">{profile.tagline}</p>
-          <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
-            <a
-              href="#projects"
-              className="rounded-md border border-accent-deep bg-accent/10 px-4 py-2.5 font-mono text-sm text-accent transition-colors duration-150 hover:bg-accent/20"
+
+          {/* Role and tagline */}
+          <div className="mt-6 max-w-xs">
+            <p 
+              style={{ 
+                fontFamily: 'var(--font-sans)', 
+                fontWeight: 600, 
+                fontSize: '14px', 
+                color: '#141413',
+                letterSpacing: '0.01em'
+              }}
             >
-              view_projects
+              // Fullstack .NET Developer
+            </p>
+            <p 
+              className="mt-2"
+              style={{ 
+                fontFamily: 'var(--font-sans)', 
+                fontWeight: 400, 
+                fontSize: '14px', 
+                color: '#8A877D', 
+                lineHeight: 1.5 
+              }}
+            >
+              Building systems. Shipping features. Solving problems.
+            </p>
+          </div>
+
+          {/* Links */}
+          <div className="flex items-center gap-5 mt-6">
+            <a
+              href={profile.links.github}
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-4 transition-colors duration-150 hover:text-[#C2410C]"
+              style={{ fontFamily: 'var(--font-sans)', fontWeight: 400, fontSize: '13px', color: '#141413' }}
+            >
+              GitHub
             </a>
             <a
-              href="#contact"
-              className="rounded-md border border-line-strong px-4 py-2.5 font-mono text-sm text-muted transition-colors duration-150 hover:border-fg hover:text-fg"
+              href={profile.links.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-4 transition-colors duration-150 hover:text-[#C2410C]"
+              style={{ fontFamily: 'var(--font-sans)', fontWeight: 400, fontSize: '13px', color: '#141413' }}
             >
-              contact_me
+              LinkedIn
             </a>
           </div>
-        </motion.div>
-        <div className="min-w-0">
-          <TerminalWindow />
+
+          {/* Accent element */}
+          <div 
+            className="mt-8 h-1 bg-[#C2410C]"
+            style={{ width: '80px', opacity: 0.6 }}
+          />
         </div>
       </div>
-
-      <a
-        href="#about"
-        aria-label="Scroll to about section"
-        className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-md p-2 text-faint transition-colors duration-150 hover:text-accent"
-      >
-        <ChevronDown size={20} className={reduce ? '' : 'animate-bounce'} />
-      </a>
     </div>
   )
 }

@@ -56,22 +56,35 @@ function LinkCard({ link, delay }) {
         href={link.href}
         target={link.external ? '_blank' : undefined}
         rel={link.external ? 'noreferrer' : undefined}
-        whileHover={{ y: -4 }}
+        whileHover={{ y: -2 }}
         transition={{ duration: 0.15, ease: 'easeOut' }}
-        className="group flex w-full min-w-0 items-center gap-3 overflow-hidden rounded-lg border border-line bg-surface px-4 py-3.5 transition-colors duration-150 hover:border-accent/50 sm:gap-4 sm:px-5 sm:py-4"
+        className="group flex w-full min-w-0 items-center gap-3 overflow-hidden border px-4 py-3.5 transition-colors duration-150 sm:gap-4 sm:px-5 sm:py-4"
+        style={{ borderColor: 'rgba(244,242,236,0.1)', backgroundColor: '#1a1a19' }}
       >
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-line bg-raised transition-colors duration-150 group-hover:border-accent/40 group-hover:bg-accent/[0.07] sm:h-10 sm:w-10">
-          <Icon size={18} className="text-muted transition-colors duration-150 group-hover:text-accent" />
+        <span
+          className="flex h-9 w-9 shrink-0 items-center justify-center border transition-colors duration-150 sm:h-10 sm:w-10"
+          style={{ borderColor: 'rgba(244,242,236,0.15)', backgroundColor: 'transparent', color: '#F4F2EC' }}
+        >
+          <Icon size={18} />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="font-mono text-xs text-faint">{link.label}</p>
-          <p className="break-all font-mono text-xs text-fg transition-colors duration-150 group-hover:text-accent sm:truncate sm:text-sm">
+          <p
+            className="text-xs"
+            style={{ fontFamily: 'var(--font-sans)', color: '#8A877D' }}
+          >
+            {link.label}
+          </p>
+          <p
+            className="break-all text-xs transition-colors duration-150 group-hover:text-[#C2410C] sm:truncate sm:text-sm"
+            style={{ fontFamily: 'var(--font-mono)', color: '#F4F2EC' }}
+          >
             {link.value}
           </p>
         </div>
         <ArrowUpRight
           size={14}
-          className="ml-auto shrink-0 text-faint opacity-60 transition-opacity duration-150 sm:opacity-0 sm:group-hover:opacity-100"
+          className="ml-auto shrink-0 opacity-60 transition-opacity duration-150 sm:opacity-0 sm:group-hover:opacity-100"
+          style={{ color: '#F4F2EC' }}
         />
       </motion.a>
     </Reveal>
@@ -82,10 +95,11 @@ export function Contact() {
   return (
     <Section
       id="contact"
-      kicker="05 · ping"
+      kicker="// CONTACT"
       title="Get in touch"
       lead="Open to internships and junior fullstack .NET roles. Best way to reach me is email."
       width="prose"
+      dark
     >
       <div className="grid gap-3 sm:grid-cols-1">
         {links.map((link, i) => (
@@ -98,13 +112,22 @@ export function Contact() {
           <a
             href="/resume.pdf"
             download
-            className="group flex w-full flex-wrap items-center justify-between gap-2 rounded-lg border border-accent/40 bg-accent/[0.07] px-4 py-3.5 font-mono text-xs text-accent transition-colors duration-150 hover:bg-accent/[0.14] sm:px-5 sm:py-4 sm:text-sm"
+            className="group flex w-full flex-wrap items-center justify-between gap-2 border px-4 py-3.5 text-xs transition-colors duration-150 hover:bg-[#141413] hover:text-[#EDEAE3] sm:px-5 sm:py-4 sm:text-sm"
+            style={{
+              fontFamily: 'var(--font-sans)',
+              borderColor: '#141413',
+              color: '#141413',
+              borderRadius: 0,
+            }}
           >
             <span className="inline-flex items-center gap-2.5 sm:gap-3">
               <Download size={16} className="shrink-0" />
               Download CV / Resume
             </span>
-            <span className="font-mono text-xs text-faint group-hover:text-accent/70 transition-colors duration-150">
+            <span
+              className="text-xs transition-colors duration-150"
+              style={{ fontFamily: 'var(--font-mono)', color: '#8A877D' }}
+            >
               resume.pdf
             </span>
           </a>

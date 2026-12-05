@@ -1,20 +1,21 @@
 import { useEffect, useState } from 'react'
-import { Menu, X } from 'lucide-react'
 
 const SECTIONS = [
-  { id: 'about', label: 'about' },
-  { id: 'skills', label: 'skills' },
-  { id: 'projects', label: 'projects' },
-  { id: 'activity', label: 'github' },
-  { id: 'contact', label: 'contact' },
+  { id: 'about', label: './about' },
+  { id: 'skills', label: './skills' },
+  { id: 'projects', label: './projects' },
+  { id: 'activity', label: './github' },
+  { id: 'contact', label: './contact' },
 ]
+
+const SPY_SECTIONS = ['about', 'skills', 'projects', 'activity', 'contact']
 
 export function Nav() {
   const [active, setActive] = useState('')
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [dark, setDark] = useState(false)
 
-  // Scroll spy
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -22,9 +23,9 @@ export function Nav() {
           if (entry.isIntersecting) setActive(entry.target.id)
         }
       },
-      { rootMargin: '-40% 0px -55% 0px' },
+      { rootMargin: '-20% 0px -70% 0px' },
     )
-    SECTIONS.forEach(({ id }) => {
+    SPY_SECTIONS.forEach((id) => {
       const el = document.getElementById(id)
       if (el) observer.observe(el)
     })
@@ -38,13 +39,35 @@ export function Nav() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Close mobile menu on Escape or when resizing up to desktop nav
+  // Track when we enter dark sections (About and below)
+  useEffect(() => {
+    const aboutSection = document.getElementById('about')
+    if (!aboutSection) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          // If About section top is within 100px of viewport top, go dark
+          if (entry.boundingClientRect.top <= 100) {
+            setDark(true)
+          } else {
+            setDark(false)
+          }
+        }
+      },
+      { threshold: [0, 0.1, 0.5, 1], rootMargin: '-56px 0px 0px 0px' }
+    )
+
+    observer.observe(aboutSection)
+    return () => observer.disconnect()
+  }, [])
+
   useEffect(() => {
     if (!open) return
     const onKeyDown = (e) => {
       if (e.key === 'Escape') setOpen(false)
     }
-    const mq = window.matchMedia('(min-width: 768px)')
+    const mq = window.matchMedia('(min-width: 1024px)')
     const onMediaChange = (e) => {
       if (e.matches) setOpen(false)
     }
@@ -58,97 +81,109 @@ export function Nav() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 border-b bg-ink/90 backdrop-blur-md transition-colors duration-150 ${
-        scrolled || open ? 'border-line' : 'border-transparent'
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+        scrolled || open
+          ? dark
+            ? 'border-b border-[#F4F2EC]/10 bg-[#141413]/95 backdrop-blur-sm'
+            : 'border-b border-[#D4D0C8] bg-[#EDEAE3]/95 backdrop-blur-sm'
+          : 'border-b border-transparent'
       }`}
     >
       <nav
         aria-label="Primary"
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8"
+        className="mx-auto flex h-14 max-w-7xl items-center justify-between px-12"
       >
         <a
           href="#top"
           onClick={() => setOpen(false)}
-          className="font-mono text-sm font-bold tracking-tight text-fg"
+          className="text-sm font-medium transition-colors duration-300 group"
+          style={{ fontFamily: 'var(--font-sans)', fontWeight: 500 }}
         >
-          matt<span className="text-accent">devfx</span>
-          <span className="text-faint">.me</span>
+          <span className={dark ? 'text-[#F4F2EC]' : 'text-[#141413]'}>mattdevfx</span>
+          <span className="text-[#C2410C] group-hover:text-[#C2410C]/80 transition-colors duration-300">.me</span>
         </a>
 
-        {/* Desktop & tablet links */}
-        <ul className="hidden md:flex items-center gap-0.5 lg:gap-1">
+        {/* Desktop links */}
+        <ul className="hidden lg:flex items-center gap-6">
           {SECTIONS.map(({ id, label }) => (
             <li key={id}>
               <a
                 href={`#${id}`}
                 aria-current={active === id ? 'true' : undefined}
-                className={`rounded-md px-2.5 py-1.5 font-mono text-sm transition-colors duration-150 lg:px-3 ${
+                className={`text-sm underline-offset-4 transition-colors duration-300 ${
                   active === id
-                    ? 'text-accent'
-                    : 'text-muted hover:text-fg'
+                    ? 'text-[#C2410C]'
+                    : dark
+                    ? 'text-[#F4F2EC] hover:underline'
+                    : 'text-[#141413] hover:underline'
                 }`}
+                style={{ fontFamily: 'var(--font-sans)', fontWeight: 400 }}
               >
-                <span className="text-faint">./</span>
                 {label}
               </a>
             </li>
           ))}
-          <li>
-            <a
-              href="#contact"
-              className="ml-2 rounded-md border border-accent-deep bg-accent/10 px-3 py-1.5 font-mono text-sm text-accent hover:bg-accent/20 transition-colors duration-150"
-            >
-              hire_me
-            </a>
-          </li>
         </ul>
 
-        {/* Mobile toggle */}
+        {/* Mobile hamburger */}
         <button
           type="button"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? 'Close menu' : 'Open menu'}
           onClick={() => setOpen((v) => !v)}
-          className="md:hidden rounded-md p-2 text-fg hover:bg-surface transition-colors duration-150"
+          className={`lg:hidden flex flex-col gap-1.5 p-2 transition-colors duration-300 ${dark ? 'text-[#F4F2EC]' : 'text-[#141413]'}`}
         >
-          {open ? <X size={20} /> : <Menu size={20} />}
+          {open ? (
+            <>
+              <span className={`block h-px w-5 rotate-45 translate-y-[8.5px] transition-all duration-150 ${dark ? 'bg-[#141413]' : 'bg-[#F4F2EC]'}`} />
+              <span className={`block h-px w-5 opacity-0 transition-opacity duration-150 ${dark ? 'bg-[#141413]' : 'bg-[#F4F2EC]'}`} />
+              <span className={`block h-px w-5 -rotate-45 -translate-y-[8.5px] transition-all duration-150 ${dark ? 'bg-[#141413]' : 'bg-[#F4F2EC]'}`} />
+            </>
+          ) : (
+            <>
+              <span className={`block h-px w-5 transition-all duration-300 ${dark ? 'bg-[#F4F2EC]' : 'bg-[#141413]'}`} />
+              <span className={`block h-px w-5 transition-all duration-300 ${dark ? 'bg-[#F4F2EC]' : 'bg-[#141413]'}`} />
+              <span className={`block h-px w-5 transition-all duration-300 ${dark ? 'bg-[#F4F2EC]' : 'bg-[#141413]'}`} />
+            </>
+          )}
         </button>
       </nav>
 
-      {/* Mobile menu */}
+      {/* Mobile drawer */}
       {open && (
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="md:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-ink px-5 py-3"
+          className="lg:hidden min-h-screen bg-[#141413] px-8 py-10 flex flex-col"
         >
-          <ul className="flex flex-col">
+          <ul className="flex flex-col gap-6 flex-1">
             {SECTIONS.map(({ id, label }) => (
               <li key={id}>
                 <a
                   href={`#${id}`}
                   aria-current={active === id ? 'true' : undefined}
                   onClick={() => setOpen(false)}
-                  className={`block rounded-md px-3 py-2.5 font-mono text-sm ${
-                    active === id ? 'text-accent' : 'text-muted'
+                  className={`block text-2xl font-medium transition-colors duration-150 ${
+                    active === id ? 'text-[#C2410C]' : 'text-[#F4F2EC]'
                   }`}
+                  style={{ fontFamily: 'var(--font-sans)', fontWeight: 500 }}
                 >
-                  <span className="text-faint">./</span>
                   {label}
                 </a>
               </li>
             ))}
-            <li className="mt-2 border-t border-line pt-2">
-              <a
-                href="#contact"
-                onClick={() => setOpen(false)}
-                className="block rounded-md border border-accent-deep bg-accent/10 px-3 py-2.5 font-mono text-sm text-accent text-center"
-              >
-                hire_me
-              </a>
-            </li>
           </ul>
+          <div className="mt-10 pt-8 border-t border-[#F4F2EC]/20">
+            <a
+              href="#projects"
+              onClick={() => setOpen(false)}
+              className="inline-block border border-[#F4F2EC] px-6 py-3 text-sm text-[#F4F2EC] transition-colors duration-150 hover:bg-[#F4F2EC] hover:text-[#141413]"
+              style={{ fontFamily: 'var(--font-sans)', fontWeight: 400, borderRadius: 0 }}
+            >
+              view_projects
+            </a>
+          </div>
         </nav>
       )}
     </header>

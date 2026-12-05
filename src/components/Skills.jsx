@@ -1,20 +1,25 @@
 import { Section } from './Section.jsx'
 import { Reveal } from './motion/Reveal.jsx'
-import { staggerStep, cardHover } from './motion/motion-presets.js'
+import { staggerStep, fadeScale } from './motion/motion-presets.js'
 import { motion } from 'framer-motion'
 import { skillGroups } from '../data/skills.js'
 
 function SkillChip({ name, context, accent }) {
   return (
     <span
-      className={`inline-flex max-w-full flex-wrap items-baseline gap-1.5 rounded-md border px-2.5 py-1 font-mono text-xs transition-colors duration-150 sm:gap-2 sm:px-3 sm:py-1.5 sm:text-sm ${
-        accent
-          ? 'border-accent/40 bg-accent/[0.06] text-accent hover:bg-accent/15'
-          : 'border-line bg-surface text-fg hover:border-line-strong'
-      }`}
+      className={`inline-flex max-w-full flex-wrap items-baseline gap-1.5 border px-2.5 py-1 text-xs transition-colors duration-150 sm:gap-2 sm:px-3 sm:py-1.5 sm:text-sm`}
+      style={{
+        borderColor: accent ? 'rgba(194,65,12,0.4)' : 'rgba(244,242,236,0.15)',
+        color: accent ? '#C2410C' : '#F4F2EC',
+        backgroundColor: accent ? 'rgba(194,65,12,0.08)' : 'transparent',
+        fontFamily: 'var(--font-mono)',
+        borderRadius: 0,
+      }}
     >
       {name}
-      {context && <span className="text-[10px] text-faint">{context}</span>}
+      {context && (
+        <span style={{ fontSize: '10px', color: '#8A877D' }}>{context}</span>
+      )}
     </span>
   )
 }
@@ -26,47 +31,74 @@ export function Skills() {
   return (
     <Section
       id="skills"
-      kicker="02 · stack"
-      title="Skills"
+      kicker="// SKILLS"
+      title="Stack"
       lead="The .NET track is the career — everything else is range."
       width="grid"
       pad="md"
+      dark
+      alt
     >
-      {/* Dominant panel: the .NET track gets the big surface */}
-      <Reveal>
-        <motion.div
-          {...cardHover}
-          className="rounded-lg border border-accent/30 bg-gradient-to-b from-accent/[0.06] to-transparent p-5 sm:p-6"
-        >
+      {/* Core track panel */}
+      <motion.div
+        {...fadeScale}
+        whileHover={{ y: -3, scale: 1.005 }}
+        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        className="border p-5 sm:p-6"
+        style={{ borderColor: 'rgba(244,242,236,0.1)', backgroundColor: 'rgba(194,65,12,0.08)' }}
+      >
           <div className="flex items-start justify-between gap-2 flex-wrap">
-            <h3 className="font-mono text-lg font-bold text-fg">
+            <h3
+              className="text-lg font-bold"
+              style={{ fontFamily: 'var(--font-display)', color: '#F4F2EC' }}
+            >
               {core.label}
             </h3>
-            <span className="font-mono text-xs tracking-[0.15em] text-accent shrink-0">
+            <span
+              style={{
+                fontFamily: 'var(--font-sans)',
+                fontWeight: 500,
+                fontSize: '11px',
+                letterSpacing: '0.15em',
+                color: '#C2410C',
+              }}
+            >
               CORE TRACK
             </span>
           </div>
-          <p className="mt-2 max-w-prose text-sm text-muted">{core.blurb}</p>
+          <p
+            className="mt-2 max-w-prose text-sm"
+            style={{ color: '#8A877D', fontFamily: 'var(--font-sans)' }}
+          >
+            {core.blurb}
+          </p>
           <div className="mt-4 flex flex-wrap gap-2">
             {core.skills.map((s, i) => (
-              <Reveal key={s.name} delay={staggerStep(i, 0.04)} y={8}>
+              <motion.div
+                key={s.name}
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: staggerStep(i, 0.06), ease: [0.22, 1, 0.36, 1] }}
+              >
                 <SkillChip {...s} accent />
-              </Reveal>
+              </motion.div>
             ))}
           </div>
         </motion.div>
-      </Reveal>
 
-      {/* Remaining groups: responsive 2-column grid on md+ */}
+      {/* Remaining groups */}
       <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
         {rest.map((group, gi) => (
-          <Reveal
-            key={group.id}
-            delay={staggerStep(gi)}
-            className="h-full"
-          >
-            <div className="h-full rounded-lg border border-line bg-surface p-4 transition-colors duration-150 hover:border-line-strong sm:p-5">
-              <h3 className="font-mono text-sm font-bold tracking-wide text-fg">
+          <Reveal key={group.id} delay={staggerStep(gi)} className="h-full">
+            <div
+              className="h-full border p-4 transition-colors duration-150 sm:p-5"
+              style={{ borderColor: 'rgba(244,242,236,0.1)', backgroundColor: '#1a1a19' }}
+            >
+              <h3
+                className="text-sm font-bold tracking-wide"
+                style={{ fontFamily: 'var(--font-display)', color: '#F4F2EC' }}
+              >
                 {group.label}
               </h3>
               <div className="mt-3 flex flex-wrap gap-2">

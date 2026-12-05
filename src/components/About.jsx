@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { animate, useInView, useReducedMotion } from 'framer-motion'
+import { gsap } from 'gsap'
 import { GraduationCap, Building2 } from 'lucide-react'
 import { profile } from '../data/profile.js'
 import { getSnapshot } from '../data/get-snapshot.js'
-import { Section } from './Section.jsx'
 import { Reveal } from './motion/Reveal.jsx'
+
+// ─── Stat counter ────────────────────────────────────────────────────────────
 
 function Counter({ value, suffix, label }) {
   const numRef = useRef(null)
@@ -23,88 +25,218 @@ function Counter({ value, suffix, label }) {
   }, [inView, value, reduce])
 
   return (
-    <div ref={numRef} className="min-w-0 border-l-2 border-accent/40 pl-3 sm:pl-4">
-      <p className="font-mono text-2xl font-bold text-fg sm:text-3xl">
+    <div ref={numRef} className="border-l-2 pl-4" style={{ borderColor: '#C2410C' }}>
+      <p style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '28px', color: '#F4F2EC' }}>
         {display}
-        {suffix && <span className="text-accent">{suffix}</span>}
+        {suffix && <span style={{ color: '#C2410C' }}>{suffix}</span>}
       </p>
-      <p className="mt-1 font-mono text-[11px] leading-snug text-faint sm:text-xs">{label}</p>
+      <p style={{ fontFamily: 'var(--font-sans)', fontSize: '11px', color: '#8A877D', marginTop: '2px' }}>
+        {label}
+      </p>
     </div>
   )
 }
+
+// ─── Terminal window (GSAP typing) ───────────────────────────────────────────
+
+const TERMINAL_LINES = [
+  { text: '// mattdevfx.cs — the short version', type: 'comment' },
+  { text: 'var matthew = new Developer', type: 'code' },
+  { text: '{', type: 'code' },
+  { text: '    Focus    = "ASP.NET Core + fullstack",', type: 'code' },
+  { text: '    Language = "C# since day one",', type: 'code' },
+  { text: '    Ships    = new [] { "backends", "games", "apps" },', type: 'code' },
+  { text: '    Building = "Echoes of Bathala",', type: 'code' },
+  { text: '};', type: 'code' },
+]
+
+function TerminalWindow() {
+  const rootRef = useRef(null)
+  const cursorRef = useRef(null)
+  const reduce = useReducedMotion()
+  const [done, setDone] = useState(false)
+  const finished = reduce || done
+
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    const spans = root.querySelectorAll('[data-chars]')
+
+    if (reduce) {
+      spans.forEach((s) => (s.style.visibility = 'visible'))
+      return
+    }
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ onComplete: () => setDone(true) })
+      spans.forEach((span) => (span.style.visibility = 'hidden'))
+      TERMINAL_LINES.forEach((line, i) => {
+        const span = root.querySelectorAll('[data-chars]')[i]
+        if (!span) return
+        const chars = span.textContent
+        tl.set(span, { visibility: 'visible' }, i * 0.35)
+        const counter = { n: 0 }
+        tl.to(counter, {
+          n: chars.length,
+          duration: Math.max(0.18, chars.length * 0.014),
+          ease: 'none',
+          onUpdate: () => { span.textContent = chars.slice(0, Math.round(counter.n)) },
+        }, i * 0.35)
+      })
+      if (cursorRef.current) {
+        gsap.to(cursorRef.current, { opacity: 0, repeat: -1, yoyo: true, duration: 0.5, ease: 'steps(1)' })
+      }
+    }, root)
+    return () => ctx.revert()
+  }, [reduce])
+
+  return (
+    <div
+      ref={rootRef}
+      className="terminal-window border"
+      style={{ borderColor: 'rgba(244,242,236,0.1)', backgroundColor: '#1a1a19' }}
+      aria-label="Code terminal animation"
+    >
+      <div className="flex items-center gap-2 border-b px-4 py-2.5" style={{ borderColor: 'rgba(244,242,236,0.1)' }}>
+        <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+        <span className="ml-2 text-xs" style={{ fontFamily: 'var(--font-mono)', color: '#8A877D' }}>
+          mattdevfx — bash
+        </span>
+      </div>
+      <pre className="overflow-x-auto px-4 py-4 text-[13px] leading-6" style={{ fontFamily: 'var(--font-mono)' }}>
+        {TERMINAL_LINES.map((line, i) => (
+          <div key={i} data-line style={{ color: line.type === 'comment' ? '#8A877D' : '#C2410C' }}>
+            <span data-chars>{line.text}</span>
+            {i === TERMINAL_LINES.length - 1 && !finished && (
+              <span ref={cursorRef} className="ml-0.5 inline-block h-4 w-2 translate-y-0.5" style={{ background: '#C2410C' }} />
+            )}
+          </div>
+        ))}
+        <div style={{ color: '#F4F2EC' }}>
+          <span style={{ color: '#C2410C' }}>➜</span>{' '}
+          <span style={{ color: '#8A877D' }}>~/</span>{' '}
+          {finished && (
+            <span ref={cursorRef} className="ml-0.5 inline-block h-4 w-2 translate-y-0.5" style={{ background: '#C2410C' }} />
+          )}
+        </div>
+      </pre>
+    </div>
+  )
+}
+
+// ─── Combined About + Terminal section ───────────────────────────────────────
 
 export function About() {
   const [snapshot, setSnapshot] = useState(null)
 
   useEffect(() => {
-    getSnapshot().then(setSnapshot)
+    let cancelled = false
+    getSnapshot().then((s) => { if (!cancelled) setSnapshot(s) })
+    return () => { cancelled = true }
   }, [])
 
   const stats = [
-    {
-      value: snapshot?.profile?.publicRepos ?? 38,
-      suffix: '+',
-      label: 'public repos shipped and tinkered',
-    },
-    {
-      value: snapshot?.languages?.length ?? 12,
-      suffix: '',
-      label: 'languages in the toolbox',
-    },
-    {
-      value: snapshot?.profile?.totalCommits ?? 400,
-      suffix: '+',
-      label: 'commits across all repos',
-    },
-    { value: 4, suffix: 'th yr', label: 'Computer Science, STI College' },
+    { value: snapshot?.profile?.publicRepos ?? 38, suffix: '+', label: 'public repos' },
+    { value: snapshot?.languages?.length ?? 12, suffix: '', label: 'languages' },
+    { value: snapshot?.profile?.totalCommits ?? 400, suffix: '+', label: 'commits' },
+    { value: 4, suffix: 'th yr', label: 'CS, STI College' },
   ]
 
   return (
-    <Section id="about" kicker="01 · whoami" title="About" width="prose">
-      <div className="grid gap-4">
-        {profile.about.map((para, i) => (
-          <Reveal key={i} delay={i * 0.06}>
-            <p className="text-muted">{para}</p>
-          </Reveal>
-        ))}
-      </div>
+    <section id="about" className="w-full" style={{ backgroundColor: '#141413' }}>
+      <div className="mx-auto max-w-5xl px-5 sm:px-8 py-16 sm:py-20">
 
-      <Reveal delay={0.1} className="mt-8">
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div className="flex items-start gap-3 rounded-lg border border-line bg-surface p-4">
-            <GraduationCap size={18} className="mt-0.5 shrink-0 text-accent" />
-            <div className="min-w-0 flex-1">
-              <p className="font-mono text-sm text-fg">
-                {profile.education.degree} · {profile.education.year}
-              </p>
-              <p className="text-xs text-faint">{profile.education.school}</p>
+        {/* // INTRO label */}
+        <Reveal>
+          <p className="mb-6" style={{ fontFamily: 'var(--font-sans)', fontWeight: 500, fontSize: '12px', letterSpacing: '0.15em', color: '#C2410C' }}>
+            // INTRO
+          </p>
+        </Reveal>
+
+        {/* Large statement */}
+        <Reveal delay={0.04}>
+          <h2 style={{ fontFamily: 'var(--font-sans)', fontWeight: 700, fontSize: 'clamp(26px, 3.5vw, 46px)', color: '#F4F2EC', lineHeight: 1.15, maxWidth: '52rem' }}>
+            4th-year CS student who builds{' '}
+            <span style={{ color: '#C2410C' }}>C# backends and the games that run on them.</span>{' '}
+            ASP.NET Core since day one, shipping both the server and the client.
+          </h2>
+        </Reveal>
+
+        {/* Supporting paragraph */}
+        <Reveal delay={0.08}>
+          <p className="mt-5" style={{ fontFamily: 'var(--font-sans)', fontWeight: 400, fontSize: '15px', color: '#8A877D', maxWidth: '26rem', lineHeight: 1.65 }}>
+            Currently building Echoes of Bathala — a Unity MMORPG with a bare-metal multiplayer
+            backend — while writing the fullstack .NET services underneath it.
+          </p>
+        </Reveal>
+
+        {/* Education + startup cards */}
+        <Reveal delay={0.1}>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 max-w-xl">
+            <div className="flex items-start gap-3 border p-4" style={{ borderColor: 'rgba(244,242,236,0.1)' }}>
+              <GraduationCap size={16} className="mt-0.5 shrink-0" style={{ color: '#C2410C' }} />
+              <div>
+                <p style={{ fontFamily: 'var(--font-sans)', fontWeight: 500, fontSize: '13px', color: '#F4F2EC' }}>
+                  {profile.education.degree} · {profile.education.year}
+                </p>
+                <p style={{ fontSize: '12px', color: '#8A877D' }}>{profile.education.school}</p>
+              </div>
             </div>
+            <a
+              href={profile.links.startup}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-start gap-3 border p-4 transition-colors duration-150"
+              style={{ borderColor: 'rgba(244,242,236,0.1)' }}
+            >
+              <Building2 size={16} className="mt-0.5 shrink-0" style={{ color: '#C2410C' }} />
+              <div>
+                <p style={{ fontFamily: 'var(--font-sans)', fontWeight: 500, fontSize: '13px', color: '#F4F2EC' }}>
+                  Co-founder · projectechoes.studio
+                </p>
+                <p style={{ fontSize: '12px', color: '#8A877D' }}>Thesis-turned-startup</p>
+              </div>
+            </a>
           </div>
-          <a
-            href={profile.links.startup}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-start gap-3 rounded-lg border border-line bg-surface p-4 transition-colors duration-150 hover:border-amber/60"
-          >
-            <Building2 size={18} className="mt-0.5 shrink-0 text-amber" />
-            <div className="min-w-0 flex-1">
-              <p className="break-words font-mono text-sm text-fg">
-                Co-founder · projectechoes.studio
-              </p>
-              <p className="text-xs text-faint">
-                Thesis-turned-startup: an MMORPG + multiplayer BaaS
-              </p>
-            </div>
-          </a>
-        </div>
-      </Reveal>
+        </Reveal>
 
-      <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-4">
-        {stats.map((s) => (
-          <Counter key={s.label} {...s} />
-        ))}
+        {/* Stats */}
+        <div className="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-4 max-w-xl">
+          {stats.map((s) => (
+            <Counter key={s.label} {...s} />
+          ))}
+        </div>
+
+        {/* view_projects button */}
+        <Reveal delay={0.14}>
+          <div className="mt-10 flex justify-start">
+            <a
+              href="#projects"
+              className="inline-block border px-6 py-3 text-sm transition-colors duration-150 hover:bg-[#F4F2EC] hover:text-[#141413]"
+              style={{ borderColor: '#F4F2EC', borderRadius: 0, fontFamily: 'var(--font-sans)', fontWeight: 400, fontSize: '14px', color: '#F4F2EC' }}
+            >
+              view_projects
+            </a>
+          </div>
+        </Reveal>
+
+        {/* Divider */}
+        <div className="mt-14 mb-12 border-t" style={{ borderColor: 'rgba(244,242,236,0.08)' }} />
+
+        {/* // SHELL label + terminal */}
+        <Reveal>
+          <p className="mb-6" style={{ fontFamily: 'var(--font-sans)', fontWeight: 500, fontSize: '12px', letterSpacing: '0.15em', color: '#C2410C' }}>
+            // SHELL
+          </p>
+        </Reveal>
+        <Reveal delay={0.06}>
+          <TerminalWindow />
+        </Reveal>
+
       </div>
-    </Section>
+    </section>
   )
 }
 
