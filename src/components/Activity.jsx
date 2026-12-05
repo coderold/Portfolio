@@ -8,22 +8,22 @@ import { getSnapshot } from '../data/get-snapshot.js'
 import { profile } from '../data/profile.js'
 
 const LANG_COLORS = {
-  'C#': '#4ae07a',
-  'C# ': '#4ae07a',
+  'C#': '#a78bfa',
+  'C# ': '#a78bfa',
   TypeScript: '#5ec8f2',
   JavaScript: '#f0d95c',
-  Kotlin: '#b49cf2',
+  Kotlin: '#c4b5fd',
   Dart: '#5cc8f0',
   Java: '#f0954a',
   'C++': '#f2708f',
   HTML: '#e07a5f',
-  CSS: '#9aa89e',
+  CSS: '#a0a0b5',
   Batchfile: '#7ec8e3',
   'Wolfram Language': '#f05cd0',
   Mathematica: '#f05cd0',
 }
 
-const langColor = (name) => LANG_COLORS[name] ?? '#6d7a71'
+const langColor = (name) => LANG_COLORS[name] ?? '#7c7c94'
 
 function timeAgo(iso) {
   const days = Math.max(0, Math.round((Date.now() - new Date(iso)) / 86400000))

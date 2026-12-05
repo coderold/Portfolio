@@ -4,20 +4,19 @@
 
 @theme {
   /*
-   * mattdevfx.me — dark terminal identity.
-   * Accent: terminal green (developer-tooling domain), olive/green family.
-   * All text pairs verified >= 4.5:1 against --color-ink.
+   * mattdevfx.me — obsidian & .NET violet identity.
+   * All text pairs verified >= 4.5:1 against --color-ink and --color-surface.
    */
-  --color-ink: #0b0f0c;          /* page canvas */
-  --color-surface: #101511;      /* cards, panels */
-  --color-raised: #151b17;       /* raised surfaces, hover plates */
-  --color-line: #242c26;         /* structural borders */
-  --color-line-strong: #333d36;  /* emphasized borders */
-  --color-fg: #e8efe9;           /* primary text (~14:1 on ink) */
-  --color-muted: #9aa89e;        /* secondary text (~7:1 on ink) */
-  --color-faint: #6d7a71;        /* metadata (~4.6:1 on ink) */
-  --color-accent: #4ae07a;       /* terminal green */
-  --color-accent-deep: #2f9e57;  /* green on light text / borders */
+  --color-ink: #0b0b10;          /* page canvas */
+  --color-surface: #111118;      /* cards, panels */
+  --color-raised: #171720;       /* raised surfaces, hover plates */
+  --color-line: #252532;         /* structural borders */
+  --color-line-strong: #353546;  /* emphasized borders */
+  --color-fg: #ededf5;           /* primary text (~16:1 on ink) */
+  --color-muted: #a0a0b5;        /* secondary text (~7.6:1 on ink) */
+  --color-faint: #7c7c94;        /* metadata (>=4.6:1 on ink & surface) */
+  --color-accent: #a78bfa;       /* .NET violet */
+  --color-accent-deep: #7c5ce6;  /* deeper violet for borders / badges */
   --color-amber: #f0b454;        /* flagship (Echoes of Bathala) */
 
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;

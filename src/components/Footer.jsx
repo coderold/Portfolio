@@ -20,7 +20,7 @@ export function Footer() {
           {profile.domain}
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-4">
+        <div className="flex items-center gap-4">
           <a
             href={profile.links.github}
             target="_blank"
@@ -30,8 +30,6 @@ export function Footer() {
           >
             <GithubIcon size={15} />
           </a>
-          <span className="text-line-strong">·</span>
-          <p className="font-mono text-xs text-faint">react + vite · vercel</p>
           <span className="text-line-strong">·</span>
           <a
             href="#top"
