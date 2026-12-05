@@ -51,7 +51,6 @@ export function About() {
       suffix: '',
       label: 'languages in the toolbox',
     },
-    { value: 60, suffix: 'Hz', label: 'stable tick on the thesis backend' },
     { value: 4, suffix: 'th yr', label: 'Computer Science, STI College' },
   ]
 

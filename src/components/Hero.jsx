@@ -8,10 +8,10 @@ const TERMINAL_LINES = [
   { text: '// mattdevfx.cs — the short version', type: 'comment' },
   { text: 'var matthew = new Developer', type: 'code' },
   { text: '{', type: 'code' },
-  { text: '    Focus   = "ASP.NET Core",', type: 'code' },
+  { text: '    Focus    = "ASP.NET Core + fullstack",', type: 'code' },
   { text: '    Language = "C# since day one",', type: 'code' },
-  { text: '    Ships   = new [] { "backends", "games" },', type: 'code' },
-  { text: '    Tick    = 60 // Hz, stable', type: 'code' },
+  { text: '    Ships    = new [] { "backends", "games", "apps" },', type: 'code' },
+  { text: '    Building = "Echoes of Bathala",', type: 'code' },
   { text: '};', type: 'code' },
 ]
 

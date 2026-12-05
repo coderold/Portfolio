@@ -138,31 +138,29 @@ export function Activity() {
           ))}
         </div>
       ) : (
-        <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
-          <div>
-            <ul className="grid gap-2">
-              {repos.map((repo, i) => (
-                <RepoRow key={repo.name} repo={repo} i={i} />
-              ))}
-            </ul>
-            <a
-              href={profile.links.github}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-4 inline-flex items-center gap-2 font-mono text-xs text-accent transition-colors duration-150 hover:text-fg"
-            >
-              <GitFork size={13} /> all repositories
-              <ArrowUpRight size={13} />
-            </a>
-          </div>
+        <div className="grid gap-6">
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {repos.map((repo, i) => (
+              <RepoRow key={repo.name} repo={repo} i={i} />
+            ))}
+          </ul>
 
-          <div className="rounded-lg border border-line bg-surface p-5">
+          <a
+            href={profile.links.github}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 font-mono text-xs text-accent transition-colors duration-150 hover:text-fg"
+          >
+            <GitFork size={13} /> all repositories
+            <ArrowUpRight size={13} />
+          </a>
+
+          <div className="rounded-lg border border-line bg-surface p-5 sm:max-w-sm">
             <h3 className="flex items-center gap-2 font-mono text-sm font-bold text-fg">
               <Star size={14} className="text-accent" /> language spread
             </h3>
             <p className="mt-1 font-mono text-[11px] text-faint">
-              by primary language, {snapshot.profile?.publicRepos ?? total} repos ·
-              snapshot {snapshot.fetchedAt}
+              by primary language · snapshot {snapshot.fetchedAt}
             </p>
             <div className="mt-4 grid gap-2.5">
               {languages.map((l, i) => (
