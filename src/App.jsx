@@ -3,6 +3,7 @@ import { Nav } from './components/Nav.jsx'
 import { Hero } from './components/Hero.jsx'
 import { About } from './components/About.jsx'
 import { Skills } from './components/Skills.jsx'
+import { Projects } from './components/Projects.jsx'
 import { Footer } from './components/Footer.jsx'
 import { Section } from './components/Section.jsx'
 import { Reveal } from './components/motion/Reveal.jsx'
@@ -38,11 +39,7 @@ export default function App() {
         <Hero />
         <About />
         <Skills />
-        <Section id="projects" kicker="03 · shipped" title="Projects" width="grid">
-          <div className="rounded-lg border border-line bg-surface p-4 font-mono text-sm text-muted">
-            Projects land in Task 5.
-          </div>
-        </Section>
+        <Projects />
         <Section id="activity" kicker="04 · live" title="GitHub Activity" width="wide" pad="md">
           <SnapshotPreview />
         </Section>
