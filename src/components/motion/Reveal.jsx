@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from 'framer-motion'
  * prefers-reduced-motion (renders content immediately, no shift).
  */
 
-const DURATION = 0.2
+const DURATION = 0.5
 
 export function Reveal({
   children,

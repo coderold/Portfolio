@@ -11,7 +11,7 @@ export default function App() {
   return (
     <>
       <Nav />
-      <main id="main-content" className="pt-16">
+      <main id="main-content">
         <Hero />
         <About />
         <Skills />

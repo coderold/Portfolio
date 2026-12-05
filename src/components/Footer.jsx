@@ -1,4 +1,5 @@
 import { ArrowUp } from 'lucide-react'
+import { profile } from '../data/profile.js'
 
 function GithubIcon({ size = 15, className = '' }) {
   return (
@@ -7,16 +8,21 @@ function GithubIcon({ size = 15, className = '' }) {
     </svg>
   )
 }
-import { profile } from '../data/profile.js'
 
 export function Footer() {
   return (
-    <footer className="border-t border-line">
+    <footer
+      className="border-t"
+      style={{ borderColor: 'rgba(244,242,236,0.1)', backgroundColor: '#141413' }}
+    >
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 sm:flex-row sm:px-8">
-        <p className="text-center font-mono text-xs text-faint sm:text-left">
-          © {new Date().getFullYear()}{' '}
-          <span className="text-muted">{profile.name}</span>
-          <span className="mx-2 text-line-strong">·</span>
+        <p
+          className="text-center text-xs sm:text-left"
+          style={{ fontFamily: 'var(--font-sans)', color: '#8A877D' }}
+        >
+          &copy; {new Date().getFullYear()}{' '}
+          <span style={{ color: '#F4F2EC' }}>{profile.name}</span>
+          <span className="mx-2" style={{ color: 'rgba(244,242,236,0.2)' }}>&middot;</span>
           {profile.domain}
         </p>
 
@@ -26,15 +32,17 @@ export function Footer() {
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub profile"
-            className="rounded-md p-1.5 -m-1.5 text-faint transition-colors duration-150 hover:text-fg"
+            className="p-1.5 -m-1.5 transition-colors duration-150 hover:text-[#F4F2EC]"
+            style={{ color: '#8A877D' }}
           >
             <GithubIcon size={15} />
           </a>
-          <span className="text-line-strong">·</span>
+          <span style={{ color: 'rgba(244,242,236,0.2)' }}>&middot;</span>
           <a
             href="#top"
             aria-label="Back to top"
-            className="rounded-md p-1.5 -m-1.5 text-faint transition-colors duration-150 hover:text-accent"
+            className="p-1.5 -m-1.5 transition-colors duration-150 hover:text-[#C2410C]"
+            style={{ color: '#8A877D' }}
           >
             <ArrowUp size={15} />
           </a>
