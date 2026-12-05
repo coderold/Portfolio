@@ -5,6 +5,7 @@ export default {
   "profile": {
     "handle": "coderold",
     "publicRepos": 38,
+    "totalCommits": 400,
     "avatarUrl": "https://github.com/coderold.png"
   },
   "repos": [

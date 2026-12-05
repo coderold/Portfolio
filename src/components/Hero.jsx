@@ -76,13 +76,13 @@ function TerminalWindow() {
       className="rounded-lg border border-line bg-surface shadow-2xl shadow-black/40"
       aria-label="Code terminal animation"
     >
-      <div className="flex items-center gap-2 border-b border-line px-4 py-2.5">
+      <div className="flex items-center gap-2 border-b border-line px-3.5 py-2 sm:px-4 sm:py-2.5">
         <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
         <span className="ml-2 font-mono text-xs text-faint">mattdevfx — bash</span>
       </div>
-      <pre className="overflow-x-auto px-4 py-4 font-mono text-[13px] leading-6 sm:text-sm">
+      <pre className="overflow-x-auto px-3.5 py-3.5 font-mono text-[11.5px] leading-5 sm:px-4 sm:py-4 sm:text-[13px] sm:leading-6 lg:text-[12.5px] xl:text-sm">
         {TERMINAL_LINES.map((line, i) => (
           <div key={i} data-line className={classFor(line.type)}>
             <span data-chars>{line.text}</span>
@@ -120,13 +120,13 @@ export function Hero() {
   }, [reduce])
 
   return (
-    <div id="top" className="relative overflow-hidden pt-28 pb-16 md:pt-32 md:pb-20">
+    <div id="top" className="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-24">
       <div
         ref={glowRef}
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-accent/[0.07] blur-3xl"
+        className="pointer-events-none absolute left-1/2 top-0 h-[240px] w-[300px] -translate-x-1/2 rounded-full bg-accent/[0.07] blur-3xl sm:h-[420px] sm:w-[720px]"
       />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.1fr_1fr]">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-5 sm:gap-10 sm:px-8 lg:grid-cols-[1fr_1.05fr] xl:grid-cols-[1.08fr_1fr]">
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -139,17 +139,18 @@ export function Hero() {
             width={72}
             height={72}
             loading="eager"
-            className="rounded-lg border border-line-strong"
+            className="h-16 w-16 rounded-lg border border-line-strong sm:h-[72px] sm:w-[72px]"
           />
-          <p className="mt-6 font-mono text-xs tracking-[0.2em] text-accent">
+          <p className="mt-5 font-mono text-xs tracking-[0.2em] text-accent sm:mt-6">
             HI, I'M MATTHEW
           </p>
-          <h1 className="mt-2 font-mono text-4xl font-bold tracking-tight text-fg sm:text-5xl">
+          <h1 className="mt-2 font-mono text-3xl font-bold tracking-tight text-fg sm:text-4xl lg:text-5xl">
             Fullstack <span className="text-accent">.NET</span> Developer
+            <br className="hidden sm:block" />
             <span className="text-faint"> in the making</span>
           </h1>
-          <p className="mt-5 max-w-xl text-muted">{profile.tagline}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <p className="mt-4 max-w-xl text-muted sm:mt-5">{profile.tagline}</p>
+          <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
             <a
               href="#projects"
               className="rounded-md border border-accent-deep bg-accent/10 px-4 py-2.5 font-mono text-sm text-accent transition-colors duration-150 hover:bg-accent/20"
@@ -172,7 +173,7 @@ export function Hero() {
       <a
         href="#about"
         aria-label="Scroll to about section"
-        className="absolute bottom-4 left-1/2 -translate-x-1/2 text-faint transition-colors duration-150 hover:text-accent"
+        className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-md p-2 text-faint transition-colors duration-150 hover:text-accent"
       >
         <ChevronDown size={20} className={reduce ? '' : 'animate-bounce'} />
       </a>

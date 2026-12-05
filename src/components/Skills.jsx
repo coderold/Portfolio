@@ -4,17 +4,17 @@ import { staggerStep, cardHover } from './motion/motion-presets.js'
 import { motion } from 'framer-motion'
 import { skillGroups } from '../data/skills.js'
 
-function SkillChip({ name, level, accent }) {
+function SkillChip({ name, context, accent }) {
   return (
     <span
-      className={`inline-flex items-baseline gap-2 rounded-md border px-3 py-1.5 font-mono text-sm transition-colors duration-150 ${
+      className={`inline-flex max-w-full flex-wrap items-baseline gap-1.5 rounded-md border px-2.5 py-1 font-mono text-xs transition-colors duration-150 sm:gap-2 sm:px-3 sm:py-1.5 sm:text-sm ${
         accent
           ? 'border-accent/40 bg-accent/[0.06] text-accent hover:bg-accent/15'
           : 'border-line bg-surface text-fg hover:border-line-strong'
       }`}
     >
       {name}
-      <span className="text-[10px] text-faint">{level}</span>
+      {context && <span className="text-[10px] text-faint">{context}</span>}
     </span>
   )
 }
@@ -38,11 +38,11 @@ export function Skills() {
           {...cardHover}
           className="rounded-lg border border-accent/30 bg-gradient-to-b from-accent/[0.06] to-transparent p-5 sm:p-6"
         >
-          <div className="flex items-baseline justify-between gap-4">
+          <div className="flex items-start justify-between gap-2 flex-wrap">
             <h3 className="font-mono text-lg font-bold text-fg">
               {core.label}
             </h3>
-            <span className="font-mono text-xs tracking-[0.15em] text-accent">
+            <span className="font-mono text-xs tracking-[0.15em] text-accent shrink-0">
               CORE TRACK
             </span>
           </div>
@@ -57,15 +57,15 @@ export function Skills() {
         </motion.div>
       </Reveal>
 
-      {/* Remaining groups: asymmetric two-column flow, not a uniform grid */}
-      <div className="mt-4 columns-1 gap-4 md:columns-2">
+      {/* Remaining groups: responsive 2-column grid on md+ */}
+      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
         {rest.map((group, gi) => (
           <Reveal
             key={group.id}
             delay={staggerStep(gi)}
-            className="mb-4 break-inside-avoid"
+            className="h-full"
           >
-            <div className="rounded-lg border border-line bg-surface p-4 transition-colors duration-150 hover:border-line-strong">
+            <div className="h-full rounded-lg border border-line bg-surface p-4 transition-colors duration-150 hover:border-line-strong sm:p-5">
               <h3 className="font-mono text-sm font-bold tracking-wide text-fg">
                 {group.label}
               </h3>

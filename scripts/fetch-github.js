@@ -33,6 +33,35 @@ async function getJSON(url, tries = 3) {
   }
 }
 
+/**
+ * Returns the total commit count for a repo by requesting only 1 commit
+ * and parsing the last page number from the Link header.
+ * Falls back to 0 on any error (rate limit, empty repo, etc).
+ */
+async function getCommitCount(repoName) {
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${USER}/${repoName}/commits?per_page=1`,
+      {
+        headers: {
+          Accept: 'application/vnd.github+json',
+          'User-Agent': 'mattdevfx-portfolio-fetch',
+        },
+      },
+    )
+    if (!res.ok) return 0
+    const link = res.headers.get('link') ?? ''
+    // Link: <...page=42>; rel="last"
+    const match = link.match(/[?&]page=(\d+)>;\s*rel="last"/)
+    if (match) return parseInt(match[1], 10)
+    // No Link header = only 1 page, so count the items returned
+    const data = await res.json()
+    return Array.isArray(data) ? data.length : 0
+  } catch {
+    return 0
+  }
+}
+
 const isoDay = () => new Date().toISOString().slice(0, 10)
 
 try {
@@ -42,6 +71,18 @@ try {
   ])
 
   const publicRepos = repos.filter((r) => !r.fork)
+
+  // Fetch commit counts in parallel — one HEAD request per repo,
+  // reads the Link header's last page number. Runs concurrently but
+  // batched at 10 to stay well under the 60 req/hr unauthenticated limit.
+  const BATCH = 10
+  let totalCommits = 0
+  for (let i = 0; i < publicRepos.length; i += BATCH) {
+    const batch = publicRepos.slice(i, i + BATCH)
+    const counts = await Promise.all(batch.map((r) => getCommitCount(r.name)))
+    totalCommits += counts.reduce((a, b) => a + b, 0)
+  }
+  console.log(`  commit total: ${totalCommits} across ${publicRepos.length} repos`)
 
   const trimmed = publicRepos
     .filter((r) => r.description)
@@ -72,6 +113,7 @@ try {
       publicRepos: publicRepos.length,
       followers: user.followers,
       avatarUrl: user.avatar_url,
+      totalCommits,
     },
     repos: trimmed,
     languages,

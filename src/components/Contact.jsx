@@ -58,20 +58,20 @@ function LinkCard({ link, delay }) {
         rel={link.external ? 'noreferrer' : undefined}
         whileHover={{ y: -4 }}
         transition={{ duration: 0.15, ease: 'easeOut' }}
-        className="group flex items-center gap-4 rounded-lg border border-line bg-surface px-5 py-4 transition-colors duration-150 hover:border-accent/50"
+        className="group flex w-full min-w-0 items-center gap-3 overflow-hidden rounded-lg border border-line bg-surface px-4 py-3.5 transition-colors duration-150 hover:border-accent/50 sm:gap-4 sm:px-5 sm:py-4"
       >
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-line bg-raised transition-colors duration-150 group-hover:border-accent/40 group-hover:bg-accent/[0.07]">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-line bg-raised transition-colors duration-150 group-hover:border-accent/40 group-hover:bg-accent/[0.07] sm:h-10 sm:w-10">
           <Icon size={18} className="text-muted transition-colors duration-150 group-hover:text-accent" />
         </span>
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <p className="font-mono text-xs text-faint">{link.label}</p>
-          <p className="truncate font-mono text-sm text-fg group-hover:text-accent transition-colors duration-150">
+          <p className="break-all font-mono text-xs text-fg transition-colors duration-150 group-hover:text-accent sm:truncate sm:text-sm">
             {link.value}
           </p>
         </div>
         <ArrowUpRight
           size={14}
-          className="ml-auto shrink-0 text-faint opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+          className="ml-auto shrink-0 text-faint opacity-60 transition-opacity duration-150 sm:opacity-0 sm:group-hover:opacity-100"
         />
       </motion.a>
     </Reveal>
@@ -98,11 +98,13 @@ export function Contact() {
           <a
             href="/resume.pdf"
             download
-            className="group inline-flex w-full items-center justify-center gap-3 rounded-lg border border-accent/40 bg-accent/[0.07] px-5 py-4 font-mono text-sm text-accent transition-colors duration-150 hover:bg-accent/[0.14]"
+            className="group flex w-full flex-wrap items-center justify-between gap-2 rounded-lg border border-accent/40 bg-accent/[0.07] px-4 py-3.5 font-mono text-xs text-accent transition-colors duration-150 hover:bg-accent/[0.14] sm:px-5 sm:py-4 sm:text-sm"
           >
-            <Download size={16} />
-            Download CV / Resume
-            <span className="ml-auto font-mono text-xs text-faint group-hover:text-accent/70 transition-colors duration-150">
+            <span className="inline-flex items-center gap-2.5 sm:gap-3">
+              <Download size={16} className="shrink-0" />
+              Download CV / Resume
+            </span>
+            <span className="font-mono text-xs text-faint group-hover:text-accent/70 transition-colors duration-150">
               resume.pdf
             </span>
           </a>

@@ -14,7 +14,7 @@ export function Section({ id, kicker, title, lead, width = 'wide', pad = 'lg', c
     grid: 'max-w-6xl',
   }[width]
 
-  const padClass = pad === 'md' ? 'py-12' : 'py-16'
+  const padClass = pad === 'md' ? 'py-10 sm:py-12' : 'py-12 sm:py-16'
 
   return (
     <section id={id} className={padClass}>
@@ -26,7 +26,7 @@ export function Section({ id, kicker, title, lead, width = 'wide', pad = 'lg', c
           <h2 className="font-mono text-2xl sm:text-3xl font-bold tracking-tight text-fg mb-3">
             {title}
           </h2>
-          {lead ? <p className="text-muted max-w-prose mb-8">{lead}</p> : <div className="mb-8" />}
+          {lead ? <p className="text-muted max-w-prose mb-6 sm:mb-8">{lead}</p> : <div className="mb-6 sm:mb-8" />}
         </Reveal>
         {children}
       </div>

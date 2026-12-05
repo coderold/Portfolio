@@ -13,22 +13,22 @@ export function Footer() {
   return (
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 sm:flex-row sm:px-8">
-        <p className="font-mono text-xs text-faint">
+        <p className="text-center font-mono text-xs text-faint sm:text-left">
           © {new Date().getFullYear()}{' '}
           <span className="text-muted">{profile.name}</span>
           <span className="mx-2 text-line-strong">·</span>
           {profile.domain}
         </p>
 
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-4">
           <a
             href={profile.links.github}
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub profile"
-            className="text-faint transition-colors duration-150 hover:text-fg"
+            className="rounded-md p-1.5 -m-1.5 text-faint transition-colors duration-150 hover:text-fg"
           >
-            <GithubIcon size={15} className="text-faint transition-colors duration-150 group-hover:text-fg" />
+            <GithubIcon size={15} />
           </a>
           <span className="text-line-strong">·</span>
           <p className="font-mono text-xs text-faint">react + vite · vercel</p>
@@ -36,7 +36,7 @@ export function Footer() {
           <a
             href="#top"
             aria-label="Back to top"
-            className="text-faint transition-colors duration-150 hover:text-accent"
+            className="rounded-md p-1.5 -m-1.5 text-faint transition-colors duration-150 hover:text-accent"
           >
             <ArrowUp size={15} />
           </a>

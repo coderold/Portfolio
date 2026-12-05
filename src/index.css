@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source "../src/**/*.{js,jsx}";
+@source "../index.html";
 
 @theme {
   /*
@@ -25,6 +27,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  overflow-x: clip;
 }
 
 body {
@@ -34,6 +37,7 @@ body {
   font-size: 0.9375rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip; /* prevent absolutely-positioned elements from causing horizontal scroll */
 }
 
 ::selection {

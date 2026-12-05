@@ -38,10 +38,28 @@ export function Nav() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Close mobile menu on Escape or when resizing up to desktop nav
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    const mq = window.matchMedia('(min-width: 768px)')
+    const onMediaChange = (e) => {
+      if (e.matches) setOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    mq.addEventListener('change', onMediaChange)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      mq.removeEventListener('change', onMediaChange)
+    }
+  }, [open])
+
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 border-b bg-ink/95 transition-colors duration-150 ${
-        scrolled ? 'border-line' : 'border-transparent'
+      className={`fixed top-0 inset-x-0 z-50 border-b bg-ink/90 backdrop-blur-md transition-colors duration-150 ${
+        scrolled || open ? 'border-line' : 'border-transparent'
       }`}
     >
       <nav
@@ -50,20 +68,21 @@ export function Nav() {
       >
         <a
           href="#top"
+          onClick={() => setOpen(false)}
           className="font-mono text-sm font-bold tracking-tight text-fg"
         >
           matt<span className="text-accent">devfx</span>
           <span className="text-faint">.me</span>
         </a>
 
-        {/* Desktop links */}
-        <ul className="hidden md:flex items-center gap-1">
+        {/* Desktop & tablet links */}
+        <ul className="hidden md:flex items-center gap-0.5 lg:gap-1">
           {SECTIONS.map(({ id, label }) => (
             <li key={id}>
               <a
                 href={`#${id}`}
                 aria-current={active === id ? 'true' : undefined}
-                className={`rounded-md px-3 py-1.5 font-mono text-sm transition-colors duration-150 ${
+                className={`rounded-md px-2.5 py-1.5 font-mono text-sm transition-colors duration-150 lg:px-3 ${
                   active === id
                     ? 'text-accent'
                     : 'text-muted hover:text-fg'
@@ -102,13 +121,14 @@ export function Nav() {
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="md:hidden border-t border-line bg-ink px-5 py-3"
+          className="md:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-ink px-5 py-3"
         >
           <ul className="flex flex-col">
             {SECTIONS.map(({ id, label }) => (
               <li key={id}>
                 <a
                   href={`#${id}`}
+                  aria-current={active === id ? 'true' : undefined}
                   onClick={() => setOpen(false)}
                   className={`block rounded-md px-3 py-2.5 font-mono text-sm ${
                     active === id ? 'text-accent' : 'text-muted'
@@ -119,6 +139,15 @@ export function Nav() {
                 </a>
               </li>
             ))}
+            <li className="mt-2 border-t border-line pt-2">
+              <a
+                href="#contact"
+                onClick={() => setOpen(false)}
+                className="block rounded-md border border-accent-deep bg-accent/10 px-3 py-2.5 font-mono text-sm text-accent text-center"
+              >
+                hire_me
+              </a>
+            </li>
           </ul>
         </nav>
       )}

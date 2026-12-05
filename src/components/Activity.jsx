@@ -40,7 +40,7 @@ function LangRow({ entry, max, i, total }) {
   return (
     <Reveal as="div" delay={staggerStep(i, 0.04)} y={8}>
       <div className="flex items-center gap-3">
-        <span className="w-28 shrink-0 truncate font-mono text-xs text-muted" title={entry.name}>
+        <span className="w-20 shrink-0 truncate font-mono text-xs text-muted sm:w-28" title={entry.name}>
           {entry.name}
         </span>
         <div
@@ -70,12 +70,12 @@ function LangRow({ entry, max, i, total }) {
 
 function RepoRow({ repo, i }) {
   return (
-    <Reveal as="li" delay={staggerStep(i)}>
+    <Reveal as="li" delay={staggerStep(i)} className="min-w-0">
       <a
         href={repo.url}
         target="_blank"
         rel="noreferrer"
-        className="group flex items-start gap-3 rounded-lg border border-line bg-surface px-4 py-3 transition-colors duration-150 hover:border-line-strong"
+        className="group flex w-full min-w-0 items-start gap-3 overflow-hidden rounded-lg border border-line bg-surface px-4 py-3 transition-colors duration-150 hover:border-line-strong"
       >
         <span
           aria-hidden="true"
@@ -83,21 +83,21 @@ function RepoRow({ repo, i }) {
           style={{ background: langColor(repo.language) }}
         />
         <div className="min-w-0 flex-1">
-          <div className="flex items-baseline gap-2">
-            <span className="font-mono text-sm font-bold text-fg group-hover:text-accent transition-colors duration-150">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+            <span className="min-w-0 break-words font-mono text-sm font-bold text-fg group-hover:text-accent transition-colors duration-150">
               {repo.name}
             </span>
-            <span className="font-mono text-[11px] text-faint">
+            <span className="shrink-0 font-mono text-[11px] text-faint">
               pushed {timeAgo(repo.pushedAt)}
             </span>
           </div>
-          <p className="truncate text-xs text-muted" title={repo.description}>
+          <p className="mt-0.5 line-clamp-2 text-xs text-muted sm:mt-0 sm:line-clamp-1" title={repo.description}>
             {repo.description}
           </p>
         </div>
         <ArrowUpRight
           size={14}
-          className="mt-1 shrink-0 text-faint opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+          className="mt-1 shrink-0 text-faint opacity-60 transition-opacity duration-150 sm:opacity-0 sm:group-hover:opacity-100"
         />
       </a>
     </Reveal>
@@ -132,30 +132,35 @@ export function Activity() {
       pad="md"
     >
       {!snapshot ? (
-        <div className="space-y-2" aria-hidden="true">
-          {[...Array(6)].map((_, i) => (
-            <div key={i} className="h-14 animate-pulse rounded-lg border border-line bg-surface" />
-          ))}
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" aria-hidden="true">
+          <div className="min-w-0 space-y-2">
+            {[...Array(6)].map((_, i) => (
+              <div key={i} className="h-14 animate-pulse rounded-lg border border-line bg-surface" />
+            ))}
+          </div>
+          <div className="h-60 min-w-0 animate-pulse rounded-lg border border-line bg-surface" />
         </div>
       ) : (
-        <div className="grid gap-6">
-          <ul className="grid gap-2 sm:grid-cols-2">
-            {repos.map((repo, i) => (
-              <RepoRow key={repo.name} repo={repo} i={i} />
-            ))}
-          </ul>
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-start">
+          <div className="min-w-0">
+            <ul className="grid grid-cols-1 gap-2">
+              {repos.map((repo, i) => (
+                <RepoRow key={repo.name} repo={repo} i={i} />
+              ))}
+            </ul>
 
-          <a
-            href={profile.links.github}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-xs text-accent transition-colors duration-150 hover:text-fg"
-          >
-            <GitFork size={13} /> all repositories
-            <ArrowUpRight size={13} />
-          </a>
+            <a
+              href={profile.links.github}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-4 inline-flex items-center gap-2 font-mono text-xs text-accent transition-colors duration-150 hover:text-fg"
+            >
+              <GitFork size={13} /> all repositories
+              <ArrowUpRight size={13} />
+            </a>
+          </div>
 
-          <div className="rounded-lg border border-line bg-surface p-5 sm:max-w-sm">
+          <div className="min-w-0 rounded-lg border border-line bg-surface p-4 sm:p-5">
             <h3 className="flex items-center gap-2 font-mono text-sm font-bold text-fg">
               <Star size={14} className="text-accent" /> language spread
             </h3>

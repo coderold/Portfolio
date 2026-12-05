@@ -43,7 +43,7 @@ function Flagship() {
         {/* oversized watermark for depth, purely decorative */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -right-4 -top-7 select-none font-mono text-[8rem] font-bold leading-none text-amber/[0.06] sm:text-[11rem]"
+          className="pointer-events-none absolute -right-4 -top-6 select-none font-mono text-[6.5rem] font-bold leading-none text-amber/[0.06] sm:-top-7 sm:text-[11rem]"
         >
           EoB
         </span>
@@ -99,22 +99,22 @@ function Flagship() {
 
 function ProjectCard({ p, i }) {
   return (
-    <Reveal delay={staggerStep(i % 2)}>
+    <Reveal delay={staggerStep(i)} className="h-full">
       <motion.article
         whileHover={{ y: -4 }}
         transition={{ duration: 0.15, ease: 'easeOut' }}
         className="group flex h-full flex-col rounded-lg border border-line bg-surface p-5 transition-colors duration-150 hover:border-line-strong"
       >
         <div className="flex items-start justify-between gap-3">
-          <h3 className="font-mono text-lg font-bold text-fg">{p.title}</h3>
-          <div className="flex shrink-0 gap-2">
+          <h3 className="min-w-0 font-mono text-lg font-bold text-fg">{p.title}</h3>
+          <div className="flex shrink-0 gap-1">
             {p.links.repo && (
               <a
                 href={p.links.repo}
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`${p.title} repository`}
-                className="rounded-md p-1.5 text-faint transition-colors duration-150 hover:text-accent"
+                className="rounded-md p-2 text-faint transition-colors duration-150 hover:text-accent"
               >
                 <GitBranch size={16} />
               </a>
@@ -125,7 +125,7 @@ function ProjectCard({ p, i }) {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`${p.title} live site`}
-                className="rounded-md p-1.5 text-faint transition-colors duration-150 hover:text-accent"
+                className="rounded-md p-2 text-faint transition-colors duration-150 hover:text-accent"
               >
                 <ArrowUpRight size={16} />
               </a>
@@ -150,18 +150,18 @@ export function Projects() {
       id="projects"
       kicker="03 · shipped"
       title="Projects"
-      lead="A 60Hz multiplayer BaaS, an auth backend for Unity, and everything between — desktop to mobile to horror."
+      lead="A multiplayer BaaS, an auth backend for Unity, and everything between — desktop to mobile to horror."
       width="grid"
     >
       <Flagship />
 
-      {/* varied mosaic: first row one wide, then a 2/3 + 1/3, then 3-up on xl */}
+      {/* 1 col mobile, 2 col tablet, 2-up + 3-up mosaic on desktop */}
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         {featuredProjects.slice(0, 2).map((p, i) => (
           <ProjectCard key={p.id} p={p} i={i} />
         ))}
       </div>
-      <div className="mt-4 grid gap-4 md:grid-cols-3">
+      <div className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3 md:[&>*:last-child]:col-span-2 lg:[&>*:last-child]:col-span-1">
         {featuredProjects.slice(2).map((p, i) => (
           <ProjectCard key={p.id} p={p} i={i} />
         ))}

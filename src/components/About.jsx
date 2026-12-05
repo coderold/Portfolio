@@ -23,12 +23,12 @@ function Counter({ value, suffix, label }) {
   }, [inView, value, reduce])
 
   return (
-    <div ref={numRef} className="border-l-2 border-accent/40 pl-4">
-      <p className="font-mono text-3xl font-bold text-fg">
+    <div ref={numRef} className="min-w-0 border-l-2 border-accent/40 pl-3 sm:pl-4">
+      <p className="font-mono text-2xl font-bold text-fg sm:text-3xl">
         {display}
         {suffix && <span className="text-accent">{suffix}</span>}
       </p>
-      <p className="mt-1 font-mono text-xs text-faint">{label}</p>
+      <p className="mt-1 font-mono text-[11px] leading-snug text-faint sm:text-xs">{label}</p>
     </div>
   )
 }
@@ -42,7 +42,7 @@ export function About() {
 
   const stats = [
     {
-      value: snapshot?.profile?.publicRepos ?? 30,
+      value: snapshot?.profile?.publicRepos ?? 38,
       suffix: '+',
       label: 'public repos shipped and tinkered',
     },
@@ -50,6 +50,11 @@ export function About() {
       value: snapshot?.languages?.length ?? 12,
       suffix: '',
       label: 'languages in the toolbox',
+    },
+    {
+      value: snapshot?.profile?.totalCommits ?? 400,
+      suffix: '+',
+      label: 'commits across all repos',
     },
     { value: 4, suffix: 'th yr', label: 'Computer Science, STI College' },
   ]
@@ -68,7 +73,7 @@ export function About() {
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="flex items-start gap-3 rounded-lg border border-line bg-surface p-4">
             <GraduationCap size={18} className="mt-0.5 shrink-0 text-accent" />
-            <div>
+            <div className="min-w-0 flex-1">
               <p className="font-mono text-sm text-fg">
                 {profile.education.degree} · {profile.education.year}
               </p>
@@ -82,8 +87,8 @@ export function About() {
             className="flex items-start gap-3 rounded-lg border border-line bg-surface p-4 transition-colors duration-150 hover:border-amber/60"
           >
             <Building2 size={18} className="mt-0.5 shrink-0 text-amber" />
-            <div>
-              <p className="font-mono text-sm text-fg">
+            <div className="min-w-0 flex-1">
+              <p className="break-words font-mono text-sm text-fg">
                 Co-founder · projectechoes.studio
               </p>
               <p className="text-xs text-faint">
@@ -94,7 +99,7 @@ export function About() {
         </div>
       </Reveal>
 
-      <div className="mt-8 grid grid-cols-2 gap-6 md:grid-cols-4">
+      <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-4">
         {stats.map((s) => (
           <Counter key={s.label} {...s} />
         ))}
