@@ -1,80 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <linearGradient id="fadeRight" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#EDEAE3" stop-opacity="1"/>
-      <stop offset="60%" stop-color="#EDEAE3" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
 
   <!-- canvas -->
   <rect width="1200" height="630" fill="#EDEAE3"/>
 
   <!-- left accent bar -->
-  <rect x="0" y="0" width="4" height="630" fill="#C2410C"/>
+  <rect x="0" y="271" width="4" height="88" fill="#C2410C"/>
 
-  <!-- photo placeholder (right side, faded) -->
-  <rect x="620" y="0" width="580" height="630" fill="#D4D0C8" opacity="0.4"/>
-  <!-- gradient fade over photo -->
-  <rect x="500" y="0" width="400" height="630" fill="url(#fadeRight)"/>
-
-  <!-- ── NAME ── -->
+  <!-- mattdevfx.me centered -->
   <text
-    x="72" y="310"
+    x="600" y="355"
     font-family="'Space Grotesk', system-ui, sans-serif"
-    font-size="148"
+    font-size="96"
     font-weight="700"
-    fill="#C2410C"
-    letter-spacing="-4"
-    dominant-baseline="auto"
-  >MATTHEW</text>
-  <text
-    x="72" y="450"
-    font-family="'Space Grotesk', system-ui, sans-serif"
-    font-size="148"
-    font-weight="700"
-    fill="#141413"
-    letter-spacing="-4"
-    dominant-baseline="auto"
-  >MOLINA</text>
+    letter-spacing="-3"
+    text-anchor="middle"
+    dominant-baseline="middle"
+  ><tspan fill="#141413">mattdevfx</tspan><tspan fill="#C2410C">.me</tspan></text>
 
-  <!-- ── KICKER ── -->
-  <text
-    x="76" y="136"
-    font-family="'Inter', system-ui, sans-serif"
-    font-size="14"
-    font-weight="500"
-    fill="#C2410C"
-    letter-spacing="3"
-  >// FULLSTACK .NET DEVELOPER</text>
-
-  <!-- ── TAGLINE ── -->
-  <text
-    x="76" y="510"
-    font-family="'Inter', system-ui, sans-serif"
-    font-size="16"
-    font-weight="400"
-    fill="#8A877D"
-  >4th-year CS student. Co-founder of Echoes of Bathala.</text>
-
-  <!-- ── BOTTOM BAR ── -->
-  <rect x="0" y="590" width="1200" height="1" fill="#D4D0C8"/>
-
-  <!-- domain -->
-  <text
-    x="76" y="616"
-    font-family="'Inter', system-ui, sans-serif"
-    font-size="13"
-    font-weight="500"
-    fill="#141413"
-  >mattdevfx<tspan fill="#C2410C">.me</tspan></text>
-
-  <!-- right label -->
-  <text
-    x="1124" y="616"
-    font-family="'Inter', system-ui, sans-serif"
-    font-size="13"
-    font-weight="400"
-    fill="#8A877D"
-    text-anchor="end"
-  >ASP.NET Core · Unity · React</text>
 </svg>
