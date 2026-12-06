@@ -76,7 +76,9 @@ export function Nav() {
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled || open
+        open
+          ? 'border-b border-[#F4F2EC]/10 bg-[#141413]'
+          : scrolled
           ? dark
             ? 'border-b border-[#F4F2EC]/10 bg-[#141413]/95 backdrop-blur-sm'
             : 'border-b border-[#D4D0C8] bg-[#EDEAE3]/95 backdrop-blur-sm'
@@ -93,7 +95,7 @@ export function Nav() {
           className="text-sm font-medium transition-colors duration-300 group"
           style={{ fontFamily: 'var(--font-sans)', fontWeight: 500 }}
         >
-          <span className={dark ? 'text-[#F4F2EC]' : 'text-[#141413]'}>mattdevfx</span>
+          <span className={open || dark ? 'text-[#F4F2EC]' : 'text-[#141413]'}>mattdevfx</span>
           <span className="text-[#C2410C] group-hover:text-[#C2410C]/80 transition-colors duration-300">.me</span>
         </a>
 
@@ -126,13 +128,13 @@ export function Nav() {
           aria-controls="mobile-nav"
           aria-label={open ? 'Close menu' : 'Open menu'}
           onClick={() => setOpen((v) => !v)}
-          className={`lg:hidden flex flex-col gap-1.5 p-2 transition-colors duration-300 ${dark ? 'text-[#F4F2EC]' : 'text-[#141413]'}`}
+          className={`lg:hidden flex flex-col gap-1.5 p-2 transition-colors duration-300 ${open || dark ? 'text-[#F4F2EC]' : 'text-[#141413]'}`}
         >
           {open ? (
             <>
-              <span className={`block h-px w-5 rotate-45 translate-y-[8.5px] transition-all duration-150 ${dark ? 'bg-[#141413]' : 'bg-[#F4F2EC]'}`} />
-              <span className={`block h-px w-5 opacity-0 transition-opacity duration-150 ${dark ? 'bg-[#141413]' : 'bg-[#F4F2EC]'}`} />
-              <span className={`block h-px w-5 -rotate-45 -translate-y-[8.5px] transition-all duration-150 ${dark ? 'bg-[#141413]' : 'bg-[#F4F2EC]'}`} />
+              <span className="block h-px w-5 rotate-45 translate-y-[8.5px] transition-all duration-150 bg-[#F4F2EC]" />
+              <span className="block h-px w-5 opacity-0 transition-opacity duration-150 bg-[#F4F2EC]" />
+              <span className="block h-px w-5 -rotate-45 -translate-y-[8.5px] transition-all duration-150 bg-[#F4F2EC]" />
             </>
           ) : (
             <>
@@ -149,7 +151,7 @@ export function Nav() {
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="lg:hidden min-h-screen bg-[#141413] px-8 py-10 flex flex-col"
+          className="lg:hidden fixed inset-x-0 top-14 bottom-0 overflow-y-auto bg-[#141413] px-8 py-10 flex flex-col z-40"
         >
           <ul className="flex flex-col gap-6 flex-1">
             {SECTIONS.map(({ id, label }) => (
@@ -158,7 +160,7 @@ export function Nav() {
                   href={`#${id}`}
                   aria-current={active === id ? 'true' : undefined}
                   onClick={() => setOpen(false)}
-                  className={`block text-2xl font-medium transition-colors duration-150 ${
+                  className={`block text-base font-medium transition-colors duration-150 ${
                     active === id ? 'text-[#C2410C]' : 'text-[#F4F2EC]'
                   }`}
                   style={{ fontFamily: 'var(--font-sans)', fontWeight: 500 }}

@@ -14,10 +14,12 @@ import { animate, useReducedMotion } from 'framer-motion'
  */
 
 const NAME = 'mattdevfx.me'
+const SPLIT = 'mattdevfx'.length // characters before .me
 
 export function Loader({ onDone }) {
   const overlayRef = useRef(null)
-  const textRef = useRef(null)
+  const baseRef = useRef(null)
+  const accentRef = useRef(null)
   const reduce = useReducedMotion()
 
   useEffect(() => {
@@ -27,28 +29,31 @@ export function Loader({ onDone }) {
     }
 
     const overlay = overlayRef.current
-    const textEl = textRef.current
-    if (!overlay || !textEl) return
+    const baseEl = baseRef.current
+    const accentEl = accentRef.current
+    if (!overlay || !baseEl || !accentEl) return
 
     // Prevent body scroll during loader
     document.body.style.overflow = 'hidden'
 
     let raf
     const start = performance.now()
-    const charDuration = 60   // ms per character
-    const holdAfter = 300     // ms hold when done typing
-    const totalType = NAME.length * charDuration
+    const charDuration = 60  // ms per character
+    const holdAfter = 300    // ms hold when done typing
 
-    // Type-on animation via rAF (no GSAP needed for simple text counter)
     function tick(now) {
       const elapsed = now - start
       const charsShown = Math.min(NAME.length, Math.floor(elapsed / charDuration))
-      textEl.textContent = NAME.slice(0, charsShown)
+
+      const basePart = NAME.slice(0, Math.min(charsShown, SPLIT))
+      const accentPart = charsShown > SPLIT ? NAME.slice(SPLIT, charsShown) : ''
+
+      baseEl.textContent = basePart
+      accentEl.textContent = accentPart
 
       if (charsShown < NAME.length) {
         raf = requestAnimationFrame(tick)
       } else {
-        // Hold, then wipe overlay up
         setTimeout(() => {
           animate(
             overlay,
@@ -103,16 +108,17 @@ export function Loader({ onDone }) {
       />
 
       <p
-        ref={textRef}
         style={{
           fontFamily: 'var(--font-display)',
           fontWeight: 700,
           fontSize: 'clamp(28px, 5vw, 56px)',
           letterSpacing: '-0.03em',
-          color: '#141413',
-          minWidth: '10ch',   // prevent layout jump as chars appear
+          minWidth: '10ch',
         }}
-      />
+      >
+        <span ref={baseRef} style={{ color: '#141413' }} />
+        <span ref={accentRef} style={{ color: '#C2410C' }} />
+      </p>
     </div>
   )
 }
