@@ -67,27 +67,46 @@ function TerminalWindow() {
       return
     }
 
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ onComplete: () => setDone(true) })
-      spans.forEach((span) => (span.style.visibility = 'hidden'))
-      TERMINAL_LINES.forEach((line, i) => {
-        const span = root.querySelectorAll('[data-chars]')[i]
-        if (!span) return
-        const chars = span.textContent
-        tl.set(span, { visibility: 'visible' }, i * 0.35)
-        const counter = { n: 0 }
-        tl.to(counter, {
-          n: chars.length,
-          duration: Math.max(0.18, chars.length * 0.014),
-          ease: 'none',
-          onUpdate: () => { span.textContent = chars.slice(0, Math.round(counter.n)) },
-        }, i * 0.35)
-      })
-      if (cursorRef.current) {
-        gsap.to(cursorRef.current, { opacity: 0, repeat: -1, yoyo: true, duration: 0.5, ease: 'steps(1)' })
-      }
-    }, root)
-    return () => ctx.revert()
+    // Hide all chars upfront so nothing flashes before the animation starts
+    spans.forEach((s) => (s.style.visibility = 'hidden'))
+
+    let ctx
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting) return
+        observer.disconnect()
+
+        ctx = gsap.context(() => {
+          const tl = gsap.timeline({ onComplete: () => setDone(true) })
+          TERMINAL_LINES.forEach((line, i) => {
+            const span = root.querySelectorAll('[data-chars]')[i]
+            if (!span) return
+            const chars = span.textContent
+            tl.set(span, { visibility: 'visible' }, i * 0.35)
+            const counter = { n: 0 }
+            tl.to(counter, {
+              n: chars.length,
+              duration: Math.max(0.18, chars.length * 0.014),
+              ease: 'none',
+              onUpdate: () => { span.textContent = chars.slice(0, Math.round(counter.n)) },
+            }, i * 0.35)
+          })
+          if (cursorRef.current) {
+            gsap.to(cursorRef.current, { opacity: 0, repeat: -1, yoyo: true, duration: 0.5, ease: 'steps(1)' })
+          }
+        }, root)
+      },
+      // Start typing once the top of the terminal is 20% into the viewport
+      { rootMargin: '-20% 0px' }
+    )
+
+    observer.observe(root)
+
+    return () => {
+      observer.disconnect()
+      ctx?.revert()
+    }
   }, [reduce])
 
   return (

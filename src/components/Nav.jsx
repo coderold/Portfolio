@@ -14,6 +14,8 @@ export function Nav() {
   const [active, setActive] = useState('')
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+
+  // Dark whenever any dark section has scrolled past the navbar top edge
   const [dark, setDark] = useState(false)
 
   useEffect(() => {
@@ -39,27 +41,19 @@ export function Nav() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Track when we enter dark sections (About and below)
+  // Go dark as soon as the About section's top edge crosses the navbar (56px)
   useEffect(() => {
     const aboutSection = document.getElementById('about')
     if (!aboutSection) return
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          // If About section top is within 100px of viewport top, go dark
-          if (entry.boundingClientRect.top <= 100) {
-            setDark(true)
-          } else {
-            setDark(false)
-          }
-        }
-      },
-      { threshold: [0, 0.1, 0.5, 1], rootMargin: '-56px 0px 0px 0px' }
-    )
+    const check = () => {
+      const top = aboutSection.getBoundingClientRect().top
+      setDark(top <= 56)
+    }
 
-    observer.observe(aboutSection)
-    return () => observer.disconnect()
+    check()
+    window.addEventListener('scroll', check, { passive: true })
+    return () => window.removeEventListener('scroll', check)
   }, [])
 
   useEffect(() => {

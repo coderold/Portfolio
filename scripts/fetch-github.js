@@ -15,14 +15,21 @@ import { setTimeout as delay } from 'node:timers/promises'
 const USER = 'coderold'
 const OUT = 'src/data/github-snapshot.json'
 
+// Optional: set GITHUB_TOKEN in your environment (or CI secrets) to raise
+// the API rate limit from 60 to 5,000 requests/hr and avoid commit-count
+// calls returning 0 when the unauthenticated quota is exhausted.
+const TOKEN = process.env.GITHUB_TOKEN
+const BASE_HEADERS = {
+  Accept: 'application/vnd.github+json',
+  'User-Agent': 'mattdevfx-portfolio-fetch',
+  ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}),
+}
+
 async function getJSON(url, tries = 3) {
   for (let attempt = 1; attempt <= tries; attempt++) {
     try {
       const res = await fetch(url, {
-        headers: {
-          Accept: 'application/vnd.github+json',
-          'User-Agent': 'mattdevfx-portfolio-fetch',
-        },
+        headers: BASE_HEADERS,
       })
       if (!res.ok) throw new Error(`${res.status} ${res.statusText}`)
       return await res.json()
@@ -42,12 +49,7 @@ async function getCommitCount(repoName) {
   try {
     const res = await fetch(
       `https://api.github.com/repos/${USER}/${repoName}/commits?per_page=1`,
-      {
-        headers: {
-          Accept: 'application/vnd.github+json',
-          'User-Agent': 'mattdevfx-portfolio-fetch',
-        },
-      },
+      { headers: BASE_HEADERS },
     )
     if (!res.ok) return 0
     const link = res.headers.get('link') ?? ''
