@@ -46,6 +46,15 @@ const links = [
     icon: LinkedinIcon,
     external: true,
   },
+  {
+    id: 'resume',
+    label: 'Resume',
+    value: 'resume.pdf',
+    href: profile.resumeUrl,
+    icon: Download,
+    external: false,
+    download: true,
+  },
 ]
 
 function LinkCard({ link, delay }) {
@@ -56,6 +65,7 @@ function LinkCard({ link, delay }) {
         href={link.href}
         target={link.external ? '_blank' : undefined}
         rel={link.external ? 'noreferrer' : undefined}
+        download={link.download ? true : undefined}
         whileHover={{ y: -2 }}
         transition={{ duration: 0.15, ease: 'easeOut' }}
         className="group flex w-full min-w-0 items-center gap-3 overflow-hidden border px-4 py-3.5 transition-colors duration-150 sm:gap-4 sm:px-5 sm:py-4"
@@ -106,33 +116,6 @@ export function Contact() {
           <LinkCard key={link.id} link={link} delay={staggerStep(i)} />
         ))}
       </div>
-
-      <Reveal delay={0.15}>
-        <div className="mt-4">
-          <a
-            href="/resume.pdf"
-            download
-            className="group flex w-full flex-wrap items-center justify-between gap-2 border px-4 py-3.5 text-xs transition-colors duration-150 hover:bg-[#141413] hover:text-[#EDEAE3] sm:px-5 sm:py-4 sm:text-sm"
-            style={{
-              fontFamily: 'var(--font-sans)',
-              borderColor: '#141413',
-              color: '#141413',
-              borderRadius: 0,
-            }}
-          >
-            <span className="inline-flex items-center gap-2.5 sm:gap-3">
-              <Download size={16} className="shrink-0" />
-              Download CV / Resume
-            </span>
-            <span
-              className="text-xs transition-colors duration-150"
-              style={{ fontFamily: 'var(--font-mono)', color: '#8A877D' }}
-            >
-              resume.pdf
-            </span>
-          </a>
-        </div>
-      </Reveal>
     </Section>
   )
 }
