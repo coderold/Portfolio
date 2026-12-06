@@ -33,7 +33,7 @@ export function Skills() {
       id="skills"
       kicker="// SKILLS"
       title="Stack"
-      lead="The .NET track is the career — everything else is range."
+      lead="The .NET track is the career. Everything else is range."
       width="grid"
       pad="md"
       dark

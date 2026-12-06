@@ -203,7 +203,7 @@ export function Projects() {
       id="projects"
       kicker="// PROJECTS"
       title="Projects"
-      lead="A multiplayer BaaS, an auth backend for Unity, and everything between — desktop to mobile to horror."
+      lead="A multiplayer BaaS, an auth backend for Unity, and everything between. Desktop to mobile to horror."
       width="grid"
       dark
     >

@@ -180,18 +180,24 @@ export function About() {
 
         {/* Large statement */}
         <Reveal delay={0.04}>
-          <h2 style={{ fontFamily: 'var(--font-sans)', fontWeight: 700, fontSize: 'clamp(26px, 3.5vw, 46px)', color: '#F4F2EC', lineHeight: 1.15, maxWidth: '52rem' }}>
+          <h2 style={{ fontFamily: 'var(--font-sans)', fontWeight: 700, fontSize: 'clamp(28px, 3.8vw, 50px)', color: '#F4F2EC', lineHeight: 1.1, maxWidth: '48rem' }}>
             4th-year CS student who builds{' '}
-            <span style={{ color: '#C2410C' }}>C# backends and the games that run on them.</span>{' '}
-            ASP.NET Core since day one, shipping both the server and the client.
+            <span style={{ color: '#C2410C' }}>C# backends and the games that run on them.</span>
           </h2>
         </Reveal>
 
+        {/* Sub-statement */}
+        <Reveal delay={0.07}>
+          <p className="mt-4" style={{ fontFamily: 'var(--font-sans)', fontWeight: 400, fontSize: 'clamp(15px, 1.4vw, 18px)', color: '#8A877D', maxWidth: '38rem', lineHeight: 1.6 }}>
+            ASP.NET Core since day one, shipping both the server and the client.
+          </p>
+        </Reveal>
+
         {/* Supporting paragraph */}
-        <Reveal delay={0.08}>
-          <p className="mt-5" style={{ fontFamily: 'var(--font-sans)', fontWeight: 400, fontSize: '15px', color: '#8A877D', maxWidth: '26rem', lineHeight: 1.65 }}>
-            Currently building Echoes of Bathala — a Unity MMORPG with a bare-metal multiplayer
-            backend — while writing the fullstack .NET services underneath it.
+        <Reveal delay={0.1}>
+          <p className="mt-4" style={{ fontFamily: 'var(--font-sans)', fontWeight: 400, fontSize: '14px', color: '#8A877D', maxWidth: '30rem', lineHeight: 1.65, opacity: 0.7 }}>
+            Currently building Echoes of Bathala, a Unity MMORPG with a bare-metal multiplayer
+            backend, while writing the fullstack .NET services underneath it.
           </p>
         </Reveal>
 

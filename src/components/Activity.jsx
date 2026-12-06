@@ -147,7 +147,7 @@ export function Activity() {
       id="activity"
       kicker="// ACTIVITY"
       title="GitHub Activity"
-      lead="Straight from the API at build time — what's actually being pushed."
+      lead="Straight from the API at build time. What's actually being pushed."
       width="wide"
       pad="md"
       dark
