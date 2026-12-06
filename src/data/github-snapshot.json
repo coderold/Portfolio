@@ -1,0 +1,198 @@
+{
+  "fetchedAt": "2026-12-06",
+  "isFallback": false,
+  "profile": {
+    "handle": "coderold",
+    "publicRepos": 38,
+    "followers": 6,
+    "avatarUrl": "https://avatars.githubusercontent.com/u/92320371?v=4",
+    "totalCommits": 370
+  },
+  "repos": [
+    {
+      "name": "ProjectEchoes",
+      "description": "Official site for Echoes of Bathala — an open-core, bare-metal C# multiplayer BaaS platform built to handle large-scale concurrent players and entities at a stable 60Hz tick. Showcases our platform, our flagship RPG proof-of-concept set in Philippine mythology, and serves as the primary contact point for studios.",
+      "language": "TypeScript",
+      "url": "https://github.com/coderold/ProjectEchoes",
+      "stars": 1,
+      "pushedAt": "2026-12-04T22:11:58Z",
+      "homepage": "https://www.projectechoes.studio"
+    },
+    {
+      "name": "Bastion",
+      "description": "An instant self-hostable auth + leaderboard + cloud save backend for Unity, built on ASP.NET Core.",
+      "language": "C#",
+      "url": "https://github.com/coderold/Bastion",
+      "stars": 1,
+      "pushedAt": "2026-12-04T21:51:40Z",
+      "homepage": null
+    },
+    {
+      "name": "GameStore",
+      "description": "A .NET 10 minimal API practice project. Covers EF Core with SQLite, route groups, DTOs, and input validation.",
+      "language": "TypeScript",
+      "url": "https://github.com/coderold/GameStore",
+      "stars": 1,
+      "pushedAt": "2026-12-01T18:05:59Z",
+      "homepage": null
+    },
+    {
+      "name": "Akalatopia",
+      "description": "A Filipino children's book discovery app — my first full-stack mobile project, built in late 2023 with Kotlin, Jetpack Compose, Supabase, and Firebase Realtime Database.",
+      "language": "Kotlin",
+      "url": "https://github.com/coderold/Akalatopia",
+      "stars": 1,
+      "pushedAt": "2026-11-29T11:35:02Z",
+      "homepage": null
+    },
+    {
+      "name": "Asset-Forge",
+      "description": "AssetForge — A hybrid cloud-backed asset management and caching pipeline built for Unity and .NET. Designed to eliminate Git LFS branch conflicts by centralizing heavy binary assets in cloud object storage while enabling local caching and selective on-demand copy workflows inside the Unity Editor.",
+      "language": "CSS",
+      "url": "https://github.com/coderold/Asset-Forge",
+      "stars": 0,
+      "pushedAt": "2026-11-10T20:38:08Z",
+      "homepage": null
+    },
+    {
+      "name": "Tindahan",
+      "description": "A short-form, low-poly psychological horror game set in a familiar, atmospheric late-night Philippine residential neighborhood.",
+      "language": "C#",
+      "url": "https://github.com/coderold/Tindahan",
+      "stars": 1,
+      "pushedAt": "2026-06-03T15:04:30Z",
+      "homepage": null
+    },
+    {
+      "name": "Reviewer",
+      "description": "Reviewer BURAT BURAT BURAT",
+      "language": "HTML",
+      "url": "https://github.com/coderold/Reviewer",
+      "stars": 0,
+      "pushedAt": "2026-05-07T20:09:33Z",
+      "homepage": null
+    },
+    {
+      "name": "Mockify",
+      "description": "Mockify is an AI-powered Flutter app that turns PDFs into interactive quizzes, helping students generate mock exams instantly and study anywhere.",
+      "language": "C++",
+      "url": "https://github.com/coderold/Mockify",
+      "stars": 1,
+      "pushedAt": "2026-03-18T16:23:05Z",
+      "homepage": null
+    },
+    {
+      "name": "SweetSlice",
+      "description": "A Flutter-based cake ordering application that allows users to customize cake flavors, sizes, add-ons, and delivery options through an intuitive UI.",
+      "language": "Dart",
+      "url": "https://github.com/coderold/SweetSlice",
+      "stars": 1,
+      "pushedAt": "2026-03-12T21:13:04Z",
+      "homepage": "https://sweet-slice.vercel.app"
+    },
+    {
+      "name": "Sentic",
+      "description": "A Flutter AI Mood-Based Playlist Generator App",
+      "language": "C++",
+      "url": "https://github.com/coderold/Sentic",
+      "stars": 1,
+      "pushedAt": "2026-03-06T17:29:45Z",
+      "homepage": null
+    },
+    {
+      "name": "app-dev",
+      "description": "My first repository (hindi talaga)",
+      "language": null,
+      "url": "https://github.com/coderold/app-dev",
+      "stars": 1,
+      "pushedAt": "2025-10-31T14:20:45Z",
+      "homepage": null
+    },
+    {
+      "name": "copro3-2024-cs301-molina-macado-montierro",
+      "description": "Unidentified Society - Gagawa ka ng alien pet mo tas aalagaan mo",
+      "language": "C#",
+      "url": "https://github.com/coderold/copro3-2024-cs301-molina-macado-montierro",
+      "stars": 1,
+      "pushedAt": "2024-12-18T04:35:38Z",
+      "homepage": null
+    },
+    {
+      "name": "UniformOrderingSystem",
+      "description": "gumamit na ako ng netbeans kasi sobrang desperado na kong matapos to",
+      "language": "Java",
+      "url": "https://github.com/coderold/UniformOrderingSystem",
+      "stars": 1,
+      "pushedAt": "2024-06-11T00:21:48Z",
+      "homepage": null
+    },
+    {
+      "name": "Uniform-Ordering-System",
+      "description": "Computer Programming 2 Final Project",
+      "language": "Java",
+      "url": "https://github.com/coderold/Uniform-Ordering-System",
+      "stars": 1,
+      "pushedAt": "2024-06-07T06:46:45Z",
+      "homepage": null
+    },
+    {
+      "name": "sampleRepo",
+      "description": "eme lang to",
+      "language": "Java",
+      "url": "https://github.com/coderold/sampleRepo",
+      "stars": 1,
+      "pushedAt": "2024-06-05T14:41:29Z",
+      "homepage": null
+    }
+  ],
+  "languages": [
+    {
+      "name": "C#",
+      "count": 7
+    },
+    {
+      "name": "TypeScript",
+      "count": 5
+    },
+    {
+      "name": "HTML",
+      "count": 4
+    },
+    {
+      "name": "C++",
+      "count": 4
+    },
+    {
+      "name": "Java",
+      "count": 4
+    },
+    {
+      "name": "JavaScript",
+      "count": 2
+    },
+    {
+      "name": "CSS",
+      "count": 2
+    },
+    {
+      "name": "Batchfile",
+      "count": 2
+    },
+    {
+      "name": "Kotlin",
+      "count": 1
+    },
+    {
+      "name": "Wolfram Language",
+      "count": 1
+    },
+    {
+      "name": "Dart",
+      "count": 1
+    },
+    {
+      "name": "Mathematica",
+      "count": 1
+    }
+  ]
+}
