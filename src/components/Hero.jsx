@@ -23,22 +23,6 @@ import { profile } from '../data/profile.js'
 
 const EASE = [0.22, 1, 0.36, 1]
 
-function fade(delay = 0, extraY = 0) {
-  return {
-    initial: { opacity: 0, y: extraY },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.7, delay, ease: EASE },
-  }
-}
-
-function slideX(delay = 0) {
-  return {
-    initial: { opacity: 0, x: 48 },
-    animate: { opacity: 1, x: 0 },
-    transition: { duration: 0.9, delay, ease: EASE },
-  }
-}
-
 export function Hero({ ready }) {
   const reduce = useReducedMotion()
 
@@ -71,8 +55,13 @@ export function Hero({ ready }) {
               style={{
                 objectPosition: '50% 18%',
                 filter: 'grayscale(1) contrast(1.25) brightness(1.05)',
-                opacity: 0.8,
+                opacity: 0.65,
               }}
+            />
+            {/* Fade left edge into the cream background */}
+            <div
+              className="absolute inset-0"
+              style={{ background: 'linear-gradient(to right, #EDEAE3 0%, transparent 35%)' }}
             />
           </motion.div>
 
@@ -81,9 +70,9 @@ export function Hero({ ready }) {
             className="absolute bottom-0 left-0 z-10 select-none"
             style={{
               paddingLeft: '32px',
-              fontFamily: 'var(--font-display)',
-              fontWeight: 700,
-              fontSize: 'clamp(64px, 10.5vw, 160px)',
+              fontFamily: '"Poiret One", var(--font-display)',
+              fontWeight: 400,
+              fontSize: 'clamp(72px, 11.5vw, 175px)',
               letterSpacing: '-0.04em',
               color: '#C2410C',
               textTransform: 'uppercase',
@@ -151,40 +140,39 @@ export function Hero({ ready }) {
       </div>
 
       {/* ── Mobile ──────────────────────────────────────────────────────── */}
-      <div className="lg:hidden relative overflow-hidden">
+      <div className="lg:hidden relative overflow-hidden flex flex-col justify-end" style={{ minHeight: 'calc(100dvh - 56px)' }}>
 
         {/* Background photo */}
         <motion.div
           className="absolute inset-0 pointer-events-none"
           initial={{ opacity: 0 }}
           animate={animate}
-          variants={{ animate: { opacity: 0.12 } }}
+          variants={{ animate: { opacity: 0.15 } }}
           transition={{ duration: 1, delay: 0, ease: 'easeOut' }}
-          style={{
-            background: `linear-gradient(to bottom, rgba(237,234,227,0) 0%, rgba(237,234,227,0.4) 40%, rgba(237,234,227,1) 100%)`,
-          }}
         >
           <img
             src={profile.avatarUrl}
             alt=""
             className="w-full h-full object-cover"
-            style={{ objectPosition: '50% 20%', filter: 'grayscale(1) contrast(1.1)', transform: 'scale(1.1)' }}
+            style={{ objectPosition: '50% 15%', filter: 'grayscale(1) contrast(1.1)' }}
           />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, #EDEAE3 25%, transparent 65%)' }} />
         </motion.div>
 
-        {/* Content */}
-        <div className="relative z-10 px-5 py-8">
+        {/* Content — anchored to bottom */}
+        <div className="relative z-10 px-5 pb-8 pt-16">
+
+          {/* Name — fills the width */}
           <h1
             className="select-none"
             style={{
-              fontFamily: 'var(--font-display)',
-              fontWeight: 700,
-              fontSize: 'clamp(52px, 15vw, 80px)',
-              letterSpacing: '-0.04em',
+              fontFamily: '"Poiret One", var(--font-display)',
+              fontWeight: 400,
+              fontSize: 'clamp(68px, 20vw, 96px)',
+              letterSpacing: '-0.02em',
               color: '#C2410C',
               textTransform: 'uppercase',
-              lineHeight: '0.82',
-              textShadow: '0 2px 20px rgba(237,234,227,0.8)',
+              lineHeight: 0.85,
             }}
           >
             <motion.div
@@ -205,27 +193,37 @@ export function Hero({ ready }) {
             </motion.div>
           </h1>
 
-          <motion.div
-            className="mt-6 max-w-xs"
-            initial={{ opacity: 0, y: 20 }}
+          {/* Role label */}
+          <motion.p
+            className="mt-5"
+            initial={{ opacity: 0, y: 16 }}
             animate={animate}
             variants={{ animate: { opacity: 1, y: 0 } }}
-            transition={{ duration: 0.6, delay: 0.34, ease: EASE }}
+            transition={{ duration: 0.5, delay: 0.34, ease: EASE }}
+            style={{ fontFamily: 'var(--font-sans)', fontWeight: 600, fontSize: '13px', color: '#C2410C', letterSpacing: '0.01em' }}
           >
-            <p style={{ fontFamily: 'var(--font-sans)', fontWeight: 600, fontSize: '14px', color: '#141413', letterSpacing: '0.01em' }}>
-              // Fullstack .NET Developer
-            </p>
-            <p className="mt-2" style={{ fontFamily: 'var(--font-sans)', fontWeight: 400, fontSize: '14px', color: '#8A877D', lineHeight: 1.5 }}>
-              Building systems. Shipping features. Solving problems.
-            </p>
-          </motion.div>
+            // Fullstack .NET Developer
+          </motion.p>
 
-          <motion.div
-            className="flex items-center gap-5 mt-6"
-            initial={{ opacity: 0, y: 20 }}
+          {/* Tagline */}
+          <motion.p
+            className="mt-1"
+            initial={{ opacity: 0, y: 16 }}
             animate={animate}
             variants={{ animate: { opacity: 1, y: 0 } }}
-            transition={{ duration: 0.6, delay: 0.44, ease: EASE }}
+            transition={{ duration: 0.5, delay: 0.4, ease: EASE }}
+            style={{ fontFamily: 'var(--font-sans)', fontWeight: 400, fontSize: '12px', color: '#8A877D', lineHeight: 1.5 }}
+          >
+            Building systems. Shipping features. Solving problems.
+          </motion.p>
+
+          {/* Links */}
+          <motion.div
+            className="flex items-center gap-5 mt-5"
+            initial={{ opacity: 0, y: 16 }}
+            animate={animate}
+            variants={{ animate: { opacity: 1, y: 0 } }}
+            transition={{ duration: 0.5, delay: 0.46, ease: EASE }}
           >
             <a
               href={profile.links.github}
@@ -246,15 +244,6 @@ export function Hero({ ready }) {
               LinkedIn
             </a>
           </motion.div>
-
-          <motion.div
-            className="mt-8 h-1 bg-[#C2410C]"
-            style={{ width: '80px', opacity: 0.6 }}
-            initial={{ opacity: 0, y: 12 }}
-            animate={animate}
-            variants={{ animate: { opacity: 0.6, y: 0 } }}
-            transition={{ duration: 0.5, delay: 0.52, ease: EASE }}
-          />
         </div>
       </div>
     </div>
