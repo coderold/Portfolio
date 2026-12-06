@@ -168,8 +168,8 @@ export function Hero({ ready }) {
             style={{
               fontFamily: '"Poiret One", var(--font-display)',
               fontWeight: 400,
-              fontSize: 'clamp(68px, 20vw, 96px)',
-              letterSpacing: '-0.02em',
+              fontSize: 'clamp(44px, 16vw, 96px)',
+              letterSpacing: '-0.01em',
               color: '#C2410C',
               textTransform: 'uppercase',
               lineHeight: 0.85,

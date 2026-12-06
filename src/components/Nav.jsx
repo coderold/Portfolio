@@ -170,16 +170,6 @@ export function Nav() {
               </li>
             ))}
           </ul>
-          <div className="mt-10 pt-8 border-t border-[#F4F2EC]/20">
-            <a
-              href="#projects"
-              onClick={() => setOpen(false)}
-              className="inline-block border border-[#F4F2EC] px-6 py-3 text-sm text-[#F4F2EC] transition-colors duration-150 hover:bg-[#F4F2EC] hover:text-[#141413]"
-              style={{ fontFamily: 'var(--font-sans)', fontWeight: 400, borderRadius: 0 }}
-            >
-              view_projects
-            </a>
-          </div>
         </nav>
       )}
     </header>
