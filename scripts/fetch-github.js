@@ -64,12 +64,45 @@ async function getCommitCount(repoName) {
   }
 }
 
+/**
+ * Returns contributions in the last year via the GraphQL API.
+ * This matches the "X contributions in the last year" number on your GitHub profile.
+ * Requires GITHUB_TOKEN — returns null if the token is absent or the query fails.
+ */
+async function getYearContributions() {
+  if (!TOKEN) return null
+  const query = `
+    query($login: String!) {
+      user(login: $login) {
+        contributionsCollection {
+          contributionCalendar {
+            totalContributions
+          }
+        }
+      }
+    }
+  `
+  try {
+    const res = await fetch('https://api.github.com/graphql', {
+      method: 'POST',
+      headers: { ...BASE_HEADERS, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query, variables: { login: USER } }),
+    })
+    if (!res.ok) return null
+    const json = await res.json()
+    return json?.data?.user?.contributionsCollection?.contributionCalendar?.totalContributions ?? null
+  } catch {
+    return null
+  }
+}
+
 const isoDay = () => new Date().toISOString().slice(0, 10)
 
 try {
-  const [user, repos] = await Promise.all([
+  const [user, repos, yearContributions] = await Promise.all([
     getJSON(`https://api.github.com/users/${USER}`),
     getJSON(`https://api.github.com/users/${USER}/repos?sort=pushed&per_page=100`),
+    getYearContributions(),
   ])
 
   const publicRepos = repos.filter((r) => !r.fork)
@@ -85,6 +118,9 @@ try {
     totalCommits += counts.reduce((a, b) => a + b, 0)
   }
   console.log(`  commit total: ${totalCommits} across ${publicRepos.length} repos`)
+  if (yearContributions !== null) {
+    console.log(`  contributions last year: ${yearContributions}`)
+  }
 
   const trimmed = publicRepos
     .filter((r) => r.description)
@@ -116,6 +152,7 @@ try {
       followers: user.followers,
       avatarUrl: user.avatar_url,
       totalCommits,
+      ...(yearContributions !== null ? { yearContributions } : {}),
     },
     repos: trimmed,
     languages,

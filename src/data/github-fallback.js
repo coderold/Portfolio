@@ -6,6 +6,7 @@ export default {
     "handle": "coderold",
     "publicRepos": 38,
     "totalCommits": 371,
+    "yearContributions": 323,
     "avatarUrl": "https://github.com/coderold.png"
   },
   "repos": [

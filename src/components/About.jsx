@@ -159,7 +159,11 @@ export function About() {
   const stats = [
     { value: snapshot?.profile?.publicRepos ?? 38, suffix: '+', label: 'public repos' },
     { value: snapshot?.languages?.length ?? 12, suffix: '', label: 'languages' },
-    { value: snapshot?.profile?.totalCommits ?? 400, suffix: '+', label: 'commits' },
+    {
+      value: snapshot?.profile?.yearContributions ?? snapshot?.profile?.totalCommits ?? 400,
+      suffix: '+',
+      label: 'contributions this year',
+    },
     { value: 4, suffix: 'th yr', label: 'CS, STI College' },
   ]
 
