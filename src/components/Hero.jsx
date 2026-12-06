@@ -100,34 +100,13 @@ export function Hero({ ready }) {
 
         {/* Bottom bar — rises up */}
         <motion.div
-          className="flex items-center justify-between gap-4 shrink-0"
+          className="flex items-center justify-end gap-4 shrink-0"
           style={{ padding: '14px 32px' }}
           initial={{ opacity: 0, y: 20 }}
           animate={animate}
           variants={{ animate: { opacity: 1, y: 0 } }}
           transition={{ duration: 0.6, delay: 0.34, ease: EASE }}
         >
-          <div className="flex items-center gap-5">
-            <a
-              href={profile.links.github}
-              target="_blank"
-              rel="noreferrer"
-              className="underline underline-offset-4 transition-colors duration-150 hover:text-[#C2410C]"
-              style={{ fontFamily: 'var(--font-sans)', fontWeight: 400, fontSize: '13px', color: '#141413' }}
-            >
-              GitHub
-            </a>
-            <a
-              href={profile.links.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="underline underline-offset-4 transition-colors duration-150 hover:text-[#C2410C]"
-              style={{ fontFamily: 'var(--font-sans)', fontWeight: 400, fontSize: '13px', color: '#141413' }}
-            >
-              LinkedIn
-            </a>
-          </div>
-
           <div className="text-right">
             <p style={{ fontFamily: 'var(--font-sans)', fontWeight: 600, fontSize: '13px', color: '#C2410C' }}>
               // Fullstack .NET Developer
@@ -216,34 +195,6 @@ export function Hero({ ready }) {
           >
             Building systems. Shipping features. Solving problems.
           </motion.p>
-
-          {/* Links */}
-          <motion.div
-            className="flex items-center gap-5 mt-5"
-            initial={{ opacity: 0, y: 16 }}
-            animate={animate}
-            variants={{ animate: { opacity: 1, y: 0 } }}
-            transition={{ duration: 0.5, delay: 0.46, ease: EASE }}
-          >
-            <a
-              href={profile.links.github}
-              target="_blank"
-              rel="noreferrer"
-              className="underline underline-offset-4 transition-colors duration-150 hover:text-[#C2410C]"
-              style={{ fontFamily: 'var(--font-sans)', fontWeight: 400, fontSize: '13px', color: '#141413' }}
-            >
-              GitHub
-            </a>
-            <a
-              href={profile.links.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="underline underline-offset-4 transition-colors duration-150 hover:text-[#C2410C]"
-              style={{ fontFamily: 'var(--font-sans)', fontWeight: 400, fontSize: '13px', color: '#141413' }}
-            >
-              LinkedIn
-            </a>
-          </motion.div>
         </div>
       </div>
     </div>
